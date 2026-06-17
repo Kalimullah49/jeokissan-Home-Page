@@ -48,7 +48,7 @@ const Registration = () => {
         <div className="min-h-screen flex flex-col md:flex-row bg-white">
             {/* Left Pane */}
             <div
-                className="hidden md:flex flex-none bg-cover bg-center relative"
+                className="hidden md:flex flex-none bg-cover bg-center relative overflow-hidden rounded-2xl my-4 ml-4"
                 style={{ backgroundImage: "url('/farm-bg.png')", width: "56.25vh", backgroundPosition: "center top" }}
             >
                 <div className="absolute inset-0 bg-white/10" />
