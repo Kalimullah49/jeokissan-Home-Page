@@ -87,25 +87,24 @@ const Login = () => {
             </div>
 
             {/* Right Pane */}
-            <div className="w-full md:flex-1 relative h-full flex flex-col bg-[#f7f7f4] rounded-2xl my-3 mr-3 ml-2 overflow-y-auto">
-                {/* Form — upper-centered, matching reference */}
-                <div className="flex flex-col items-center w-full pt-[18vh] pb-20 px-8">
-                    <div className="w-full max-w-[360px]">
-                        <h2 className="text-[1.75rem] font-bold text-gray-900 mb-1 leading-tight">
+            <div className="w-full md:flex-1 h-full flex flex-col bg-[#f7f7f4] rounded-2xl my-3 mr-3 ml-2 overflow-hidden">
+                {/* Form — flex-1 centers it vertically in remaining space */}
+                <div className="flex-1 flex items-center justify-center px-6 py-6 overflow-y-auto">
+                    <div className="w-full max-w-[340px]">
+                        <h2 className="text-2xl font-bold text-gray-900 mb-1 leading-tight">
                             Login to Jeokissan
                         </h2>
-                        <p className="text-gray-400 text-xs mb-6 leading-snug">
+                        <p className="text-gray-400 text-xs mb-5 leading-snug">
                             To use jeokissan, please log in using your email &amp; password.
                         </p>
 
                         {error && (
-                            <div className="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded mb-4 text-xs">
+                            <div className="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded mb-3 text-xs">
                                 {error}
                             </div>
                         )}
 
                         <div className="space-y-3">
-                            {/* Email */}
                             <div>
                                 <label htmlFor="email" className="block text-[11px] font-medium text-gray-600 mb-[3px]">
                                     Email <span className="text-red-500">*</span>
@@ -117,11 +116,10 @@ const Login = () => {
                                     value={data.email}
                                     onChange={inputHandler}
                                     placeholder="Your email address"
-                                    className="w-full px-3 py-[7px] border border-gray-200 rounded text-xs text-gray-700 placeholder-gray-300 focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
+                                    className="w-full px-3 py-2 border border-gray-200 rounded text-xs text-gray-700 placeholder-gray-300 bg-white focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
                                 />
                             </div>
 
-                            {/* Password */}
                             <div>
                                 <label htmlFor="password" className="block text-[11px] font-medium text-gray-600 mb-[3px]">
                                     Password <span className="text-red-500">*</span>
@@ -134,7 +132,7 @@ const Login = () => {
                                         value={data.password}
                                         onChange={inputHandler}
                                         placeholder="Your password"
-                                        className="w-full px-3 py-[7px] pr-9 border border-gray-200 rounded text-xs text-gray-700 placeholder-gray-300 focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
+                                        className="w-full px-3 py-2 pr-9 border border-gray-200 rounded text-xs text-gray-700 placeholder-gray-300 bg-white focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
                                     />
                                     <button
                                         type="button"
@@ -142,10 +140,7 @@ const Login = () => {
                                         className="absolute inset-y-0 right-2.5 flex items-center text-gray-300 hover:text-gray-500"
                                         tabIndex={-1}
                                     >
-                                        {showPassword
-                                            ? <IoEyeOutline size={14} />
-                                            : <IoEyeOffOutline size={14} />
-                                        }
+                                        {showPassword ? <IoEyeOutline size={14} /> : <IoEyeOffOutline size={14} />}
                                     </button>
                                 </div>
                             </div>
@@ -153,7 +148,7 @@ const Login = () => {
                             <button
                                 onClick={handleRequest}
                                 disabled={loading}
-                                className="w-full bg-[#16a34a] hover:bg-[#15803d] disabled:bg-gray-300 text-white font-medium py-2 px-4 rounded text-sm tracking-wide transition duration-150 mt-1"
+                                className="w-full bg-[#16a34a] hover:bg-[#15803d] disabled:bg-gray-300 text-white font-medium py-2 px-4 rounded text-sm transition duration-150"
                             >
                                 {loading ? "Logging in..." : "Login"}
                             </button>
@@ -168,8 +163,8 @@ const Login = () => {
                     </div>
                 </div>
 
-                {/* Absolute footer */}
-                <div className="absolute bottom-6 left-8 right-8 flex justify-between items-center">
+                {/* Static footer — always visible at bottom */}
+                <div className="shrink-0 px-6 py-3 flex justify-between items-center border-t border-gray-100">
                     <p className="text-[10px] text-gray-300">
                         All rights reserved Copyright © 2026 Jeokissan
                     </p>

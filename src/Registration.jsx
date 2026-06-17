@@ -54,157 +54,160 @@ const Registration = () => {
             </div>
 
             {/* Right Pane */}
-            <div className="w-full md:flex-1 relative flex h-full bg-[#f7f7f4] rounded-2xl my-3 mr-3 ml-2 overflow-y-auto">
-                <div className="m-auto w-full max-w-[400px] px-8 py-12">
-                    <h2 className="text-3xl font-bold text-gray-900 mb-1">
-                        Sign up to Jeokissan
-                    </h2>
-                    <p className="text-gray-500 text-sm mb-7">
-                        Create an account to start using Jeokissan.
-                    </p>
+            <div className="w-full md:flex-1 h-full flex flex-col bg-[#f7f7f4] rounded-2xl my-3 mr-3 ml-2 overflow-hidden">
+                {/* Scrollable form area */}
+                <div className="flex-1 overflow-y-auto px-6 py-5 flex items-start justify-center">
+                    <div className="w-full max-w-[380px]">
+                        <h2 className="text-2xl font-bold text-gray-900 mb-0.5">
+                            Sign up to Jeokissan
+                        </h2>
+                        <p className="text-gray-400 text-xs mb-4">
+                            Create an account to start using Jeokissan.
+                        </p>
 
-                    {error && (
-                        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-5 text-sm">
-                            {error}
-                        </div>
-                    )}
+                        {error && (
+                            <div className="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded mb-3 text-xs">
+                                {error}
+                            </div>
+                        )}
 
-                    <form onSubmit={handleSubmit} className="space-y-4">
-                        <div className="grid grid-cols-2 gap-4">
+                        <form onSubmit={handleSubmit} className="space-y-2.5">
+                            <div className="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label htmlFor="firstname" className="block text-[11px] font-medium text-gray-600 mb-[3px]">
+                                        First Name <span className="text-red-500">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="firstname"
+                                        name="firstname"
+                                        value={formData.firstname}
+                                        onChange={handleChange}
+                                        placeholder="First name"
+                                        className="w-full px-3 py-1.5 border border-gray-200 rounded text-xs placeholder-gray-300 bg-white focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
+                                        required
+                                    />
+                                </div>
+                                <div>
+                                    <label htmlFor="lastname" className="block text-[11px] font-medium text-gray-600 mb-[3px]">
+                                        Last Name <span className="text-red-500">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="lastname"
+                                        name="lastname"
+                                        value={formData.lastname}
+                                        onChange={handleChange}
+                                        placeholder="Last name"
+                                        className="w-full px-3 py-1.5 border border-gray-200 rounded text-xs placeholder-gray-300 bg-white focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
+                                        required
+                                    />
+                                </div>
+                            </div>
+
                             <div>
-                                <label htmlFor="firstname" className="block text-sm font-medium text-gray-700 mb-1">
-                                    First Name <span className="text-red-500">*</span>
+                                <label htmlFor="email" className="block text-[11px] font-medium text-gray-600 mb-[3px]">
+                                    Email <span className="text-red-500">*</span>
                                 </label>
                                 <input
-                                    type="text"
-                                    id="firstname"
-                                    name="firstname"
-                                    value={formData.firstname}
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    value={formData.email}
                                     onChange={handleChange}
-                                    placeholder="First name"
-                                    className="w-full px-3 py-2 border border-gray-200 rounded-md text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#16a34a] focus:border-transparent"
+                                    placeholder="Your email address"
+                                    className="w-full px-3 py-1.5 border border-gray-200 rounded text-xs placeholder-gray-300 bg-white focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
                                     required
                                 />
                             </div>
+
                             <div>
-                                <label htmlFor="lastname" className="block text-sm font-medium text-gray-700 mb-1">
-                                    Last Name <span className="text-red-500">*</span>
+                                <label htmlFor="contactnumber" className="block text-[11px] font-medium text-gray-600 mb-[3px]">
+                                    Mobile Number <span className="text-red-500">*</span>
                                 </label>
                                 <input
-                                    type="text"
-                                    id="lastname"
-                                    name="lastname"
-                                    value={formData.lastname}
+                                    type="tel"
+                                    id="contactnumber"
+                                    name="contactnumber"
+                                    value={formData.contactnumber}
                                     onChange={handleChange}
-                                    placeholder="Last name"
-                                    className="w-full px-3 py-2 border border-gray-200 rounded-md text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#16a34a] focus:border-transparent"
+                                    placeholder="Your mobile number"
+                                    className="w-full px-3 py-1.5 border border-gray-200 rounded text-xs placeholder-gray-300 bg-white focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
                                     required
                                 />
                             </div>
-                        </div>
 
-                        <div>
-                            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                                Email <span className="text-red-500">*</span>
-                            </label>
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                value={formData.email}
-                                onChange={handleChange}
-                                placeholder="Your email address"
-                                className="w-full px-3 py-2 border border-gray-200 rounded-md text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#16a34a] focus:border-transparent"
-                                required
-                            />
-                        </div>
+                            <div>
+                                <label htmlFor="role" className="block text-[11px] font-medium text-gray-600 mb-[3px]">
+                                    Select Role <span className="text-red-500">*</span>
+                                </label>
+                                <select
+                                    id="role"
+                                    name="role"
+                                    value={formData.role}
+                                    onChange={handleChange}
+                                    className="w-full px-3 py-1.5 border border-gray-200 rounded text-xs bg-white text-gray-500 focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
+                                    required
+                                >
+                                    <option value="">Select your role</option>
+                                    <option value="farmer">Farmer</option>
+                                    <option value="rider">Rider</option>
+                                    <option value="retailer">Retailer</option>
+                                    <option value="warehouse_manager">Warehouse Manager</option>
+                                </select>
+                            </div>
 
-                        <div>
-                            <label htmlFor="contactnumber" className="block text-sm font-medium text-gray-700 mb-1">
-                                Mobile Number <span className="text-red-500">*</span>
-                            </label>
-                            <input
-                                type="tel"
-                                id="contactnumber"
-                                name="contactnumber"
-                                value={formData.contactnumber}
-                                onChange={handleChange}
-                                placeholder="Your mobile number"
-                                className="w-full px-3 py-2 border border-gray-200 rounded-md text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#16a34a] focus:border-transparent"
-                                required
-                            />
-                        </div>
+                            <div>
+                                <label htmlFor="password" className="block text-[11px] font-medium text-gray-600 mb-[3px]">
+                                    Password <span className="text-red-500">*</span>
+                                </label>
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    value={formData.password}
+                                    onChange={handleChange}
+                                    placeholder="Your password"
+                                    className="w-full px-3 py-1.5 border border-gray-200 rounded text-xs placeholder-gray-300 bg-white focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
+                                    required
+                                />
+                            </div>
 
-                        <div>
-                            <label htmlFor="role" className="block text-sm font-medium text-gray-700 mb-1">
-                                Select Role <span className="text-red-500">*</span>
-                            </label>
-                            <select
-                                id="role"
-                                name="role"
-                                value={formData.role}
-                                onChange={handleChange}
-                                className="w-full px-3 py-2 border border-gray-200 rounded-md text-sm bg-white text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#16a34a] focus:border-transparent"
-                                required
+                            <div>
+                                <label htmlFor="confirmPassword" className="block text-[11px] font-medium text-gray-600 mb-[3px]">
+                                    Confirm Password <span className="text-red-500">*</span>
+                                </label>
+                                <input
+                                    type="password"
+                                    id="confirmPassword"
+                                    name="confirmPassword"
+                                    value={formData.confirmPassword}
+                                    onChange={handleChange}
+                                    placeholder="Confirm your password"
+                                    className="w-full px-3 py-1.5 border border-gray-200 rounded text-xs placeholder-gray-300 bg-white focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
+                                    required
+                                />
+                            </div>
+
+                            <button
+                                type="submit"
+                                disabled={loading}
+                                className="w-full bg-[#16a34a] hover:bg-[#15803d] disabled:bg-gray-400 text-white font-medium py-2 px-4 rounded text-sm transition duration-200"
                             >
-                                <option value="">Select your role</option>
-                                <option value="farmer">Farmer</option>
-                                <option value="rider">Rider</option>
-                                <option value="retailer">Retailer</option>
-                                <option value="warehouse_manager">Warehouse Manager</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
-                                Password <span className="text-red-500">*</span>
-                            </label>
-                            <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                value={formData.password}
-                                onChange={handleChange}
-                                placeholder="Your password"
-                                className="w-full px-3 py-2 border border-gray-200 rounded-md text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#16a34a] focus:border-transparent"
-                                required
-                            />
-                        </div>
-
-                        <div>
-                            <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1">
-                                Confirm Password <span className="text-red-500">*</span>
-                            </label>
-                            <input
-                                type="password"
-                                id="confirmPassword"
-                                name="confirmPassword"
-                                value={formData.confirmPassword}
-                                onChange={handleChange}
-                                placeholder="Confirm your password"
-                                className="w-full px-3 py-2 border border-gray-200 rounded-md text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#16a34a] focus:border-transparent"
-                                required
-                            />
-                        </div>
-
-                        <button
-                            type="submit"
-                            disabled={loading}
-                            className="w-full bg-[#16a34a] hover:bg-[#15803d] disabled:bg-gray-400 text-white font-semibold py-2.5 px-4 rounded-md text-sm transition duration-200 mt-2"
-                        >
-                            {loading ? "Creating account..." : "Create Account"}
-                        </button>
-                    </form>
+                                {loading ? "Creating account..." : "Create Account"}
+                            </button>
+                        </form>
+                    </div>
                 </div>
 
-                {/* Absolute footer */}
-                <div className="absolute bottom-8 left-8 right-8 flex justify-between items-center">
-                    <p className="text-xs text-gray-400">
+                {/* Static footer */}
+                <div className="shrink-0 px-6 py-3 flex justify-between items-center border-t border-gray-100">
+                    <p className="text-[10px] text-gray-300">
                         All rights reserved Copyright © 2026 Jeokissan
                     </p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-[10px] text-gray-400">
                         Already have an account?{" "}
-                        <Link to="/login" className="text-blue-600 hover:underline">
+                        <Link to="/login" className="text-blue-500 hover:underline">
                             Log in
                         </Link>
                     </p>
