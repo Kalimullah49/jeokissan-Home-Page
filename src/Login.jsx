@@ -81,7 +81,7 @@ const Login = () => {
         <div className="min-h-screen flex flex-col md:flex-row bg-white">
             {/* Left Pane */}
             <div
-                className="hidden md:flex md:w-1/2 bg-cover bg-center relative"
+                className="hidden md:flex md:flex-1 bg-cover bg-center relative"
                 style={{ backgroundImage: "url('/farm-bg.png')" }}
             >
                 <div className="absolute inset-0 bg-white/10" />
@@ -99,7 +99,7 @@ const Login = () => {
             </div>
 
             {/* Right Pane */}
-            <div className="w-full md:w-1/2 relative min-h-screen bg-white flex flex-col">
+            <div className="w-full md:flex-1 relative min-h-screen bg-white flex flex-col">
                 {/* Form — upper-centered, matching reference */}
                 <div className="flex flex-col items-center w-full pt-[18vh] pb-20 px-8">
                     <div className="w-full max-w-[360px]">

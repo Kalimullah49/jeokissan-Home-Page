@@ -48,7 +48,7 @@ const Registration = () => {
         <div className="min-h-screen flex flex-col md:flex-row bg-white">
             {/* Left Pane */}
             <div
-                className="hidden md:flex md:w-1/2 bg-cover bg-center relative"
+                className="hidden md:flex md:flex-1 bg-cover bg-center relative"
                 style={{ backgroundImage: "url('/farm-bg.png')" }}
             >
                 <div className="absolute inset-0 bg-white/10" />
@@ -66,7 +66,7 @@ const Registration = () => {
             </div>
 
             {/* Right Pane */}
-            <div className="w-full md:w-1/2 relative flex min-h-screen">
+            <div className="w-full md:flex-1 relative flex min-h-screen">
                 <div className="m-auto w-full max-w-[400px] px-8 py-12">
                     <h2 className="text-3xl font-bold text-gray-900 mb-1">
                         Sign up to Jeokissan
