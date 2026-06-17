@@ -63,10 +63,10 @@ const Login = () => {
             <div className="w-full md:w-1/2 relative flex min-h-screen">
                 <div className="m-auto w-full max-w-[400px] px-8 py-12">
                     <h2 className="text-3xl font-bold text-gray-900 mb-1">
-                        Login to CropsDex
+                        Login to Jiokissan
                     </h2>
                     <p className="text-gray-500 text-sm mb-7">
-                        To use CropsDex, please log in using your mobile number &amp; password.
+                        To use jeokissan, please log in using your mobile number &amp; password.
                     </p>
 
                     {error && (
