@@ -212,7 +212,7 @@ const Registration = () => {
                 {/* Absolute footer */}
                 <div className="absolute bottom-8 left-8 right-8 flex justify-between items-center">
                     <p className="text-xs text-gray-400">
-                        All rights reserved Copyright © 2026 CropsDex
+                        All rights reserved Copyright © 2026 Jeokissan
                     </p>
                     <p className="text-xs text-gray-500">
                         Already have an account?{" "}
