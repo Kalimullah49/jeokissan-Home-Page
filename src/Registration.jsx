@@ -54,7 +54,7 @@ const Registration = () => {
             </div>
 
             {/* Right Pane */}
-            <div className="w-full md:flex-1 relative flex min-h-screen">
+            <div className="w-full md:flex-1 relative flex min-h-screen bg-[#f7f7f4] rounded-2xl my-4 mr-4 ml-2">
                 <div className="m-auto w-full max-w-[400px] px-8 py-12">
                     <h2 className="text-3xl font-bold text-gray-900 mb-1">
                         Sign up to Jeokissan

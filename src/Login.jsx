@@ -87,7 +87,7 @@ const Login = () => {
             </div>
 
             {/* Right Pane */}
-            <div className="w-full md:flex-1 relative min-h-screen bg-white flex flex-col">
+            <div className="w-full md:flex-1 relative min-h-screen flex flex-col bg-[#f7f7f4] rounded-2xl my-4 mr-4 ml-2">
                 {/* Form — upper-centered, matching reference */}
                 <div className="flex flex-col items-center w-full pt-[18vh] pb-20 px-8">
                     <div className="w-full max-w-[360px]">
