@@ -51,18 +51,6 @@ const Registration = () => {
                 className="hidden md:flex flex-none bg-cover bg-center relative overflow-hidden rounded-2xl my-4 ml-4"
                 style={{ backgroundImage: "url('/farm-bg.png')", width: "56.25vh", backgroundPosition: "center top" }}
             >
-                <div className="absolute inset-0 bg-white/10" />
-                <div className="relative z-10 flex flex-col items-start justify-start pt-10 w-full px-10">
-                    <h1 className="text-gray-900 text-4xl font-black tracking-wide mb-2">
-                        JEO KISSAN
-                    </h1>
-                    <p className="text-green-500 text-xs font-bold uppercase tracking-widest mb-3 leading-relaxed">
-                        Optimizing the Supply Chain<br />Through Digitization
-                    </p>
-                    <p className="text-gray-800 text-sm leading-relaxed max-w-xs">
-                        Bringing farmers, retailers, warehouses, transporters and consumers together on a single connected platform.
-                    </p>
-                </div>
             </div>
 
             {/* Right Pane */}
