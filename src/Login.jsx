@@ -1,36 +1,77 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
+import { AuthContext } from "./Auth/Context";
+import { api } from "./lib/api";
+
+const getDashboardPath = (role) => {
+    switch (role) {
+        case "ADMIN":           return "/adminDashboard";
+        case "FARMER":          return "/farmerDashboard";
+        case "RETAILER":        return "/retailerDashboard";
+        case "RIDER":           return "/riderDashboard";
+        case "WAREHOUSE_MANAGER": return "/warehouseDashboard";
+        default:                return "/login";
+    }
+};
 
 const Login = () => {
-    const navigate = useNavigate();
-    const [formData, setFormData] = useState({
-        accountType: "",
-        mobile: "",
-        password: "",
-    });
+    const [data, setData] = useState({ email: "", password: "" });
+    const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
+    const { setUser } = useContext(AuthContext);
+    const navigate = useNavigate();
 
-    const handleChange = (e) => {
+    const inputHandler = (e) => {
         const { name, value } = e.target;
-        setFormData((prev) => ({ ...prev, [name]: value }));
+        setData((prev) => ({ ...prev, [name]: value }));
         setError("");
     };
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        if (!formData.mobile || !formData.password) {
+    const handleRequest = async () => {
+        if (!data.email || !data.password) {
             setError("Please fill in all required fields.");
             return;
         }
         try {
             setLoading(true);
-            console.log("Login Data:", formData);
-            alert("Login successful");
-            navigate("/dashboard");
+            const response = await api.post("/api/auth/login", {
+                email: data.email,
+                password: data.password,
+            });
+
+            let parsed;
+            if (typeof response.data === "string") {
+                parsed = Object.fromEntries(
+                    response.data
+                        .replace(/[{}]/g, "")
+                        .split(", ")
+                        .map((entry) => entry.split("="))
+                );
+            } else {
+                parsed = response.data || {};
+            }
+
+            const userObj = {
+                name: parsed.name,
+                email: parsed.email,
+                role: parsed.role,
+                userId: parsed.userId || null,
+            };
+
+            if (parsed.token) {
+                localStorage.setItem("token", parsed.token);
+            }
+
+            setUser(userObj);
+            localStorage.setItem("user", JSON.stringify(userObj));
+
+            const path = getDashboardPath(parsed.role);
+            navigate(path);
         } catch (err) {
-            console.error("Login error", err);
-            setError("Login failed. Please check your credentials.");
+            console.error("Login error:", err);
+            setError("Login failed. Please check your email and password.");
         } finally {
             setLoading(false);
         }
@@ -64,7 +105,7 @@ const Login = () => {
                         Login to Jiokissan
                     </h2>
                     <p className="text-gray-500 text-sm mb-7">
-                        To use jeokissan, please log in using your mobile number &amp; password.
+                        To use jeokissan, please log in using your email &amp; password.
                     </p>
 
                     {error && (
@@ -73,66 +114,60 @@ const Login = () => {
                         </div>
                     )}
 
-                    <form onSubmit={handleSubmit} className="space-y-4">
+                    <div className="space-y-4">
+                        {/* Email */}
                         <div>
-                            <label htmlFor="accountType" className="block text-sm font-medium text-gray-700 mb-1">
-                                Account type <span className="text-red-500">*</span>
-                            </label>
-                            <select
-                                id="accountType"
-                                name="accountType"
-                                value={formData.accountType}
-                                onChange={handleChange}
-                                className="w-full px-3 py-2 border border-gray-200 rounded-md text-sm bg-white text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#16a34a] focus:border-transparent"
-                            >
-                                <option value="">Select account type</option>
-                                <option value="farmer">Farmer</option>
-                                <option value="rider">Rider</option>
-                                <option value="retailer">Retailer</option>
-                                <option value="warehouse_manager">Warehouse Manager</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label htmlFor="mobile" className="block text-sm font-medium text-gray-700 mb-1">
-                                Mobile <span className="text-red-500">*</span>
+                            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                                Email <span className="text-red-500">*</span>
                             </label>
                             <input
-                                type="tel"
-                                id="mobile"
-                                name="mobile"
-                                value={formData.mobile}
-                                onChange={handleChange}
-                                placeholder="Your mobile number"
+                                id="email"
+                                name="email"
+                                type="text"
+                                value={data.email}
+                                onChange={inputHandler}
+                                placeholder="Enter your email address"
                                 className="w-full px-3 py-2 border border-gray-200 rounded-md text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#16a34a] focus:border-transparent"
-                                required
                             />
                         </div>
 
+                        {/* Password */}
                         <div>
                             <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
                                 Password <span className="text-red-500">*</span>
                             </label>
-                            <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                value={formData.password}
-                                onChange={handleChange}
-                                placeholder="Your password"
-                                className="w-full px-3 py-2 border border-gray-200 rounded-md text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#16a34a] focus:border-transparent"
-                                required
-                            />
+                            <div className="relative">
+                                <input
+                                    id="password"
+                                    name="password"
+                                    type={showPassword ? "text" : "password"}
+                                    value={data.password}
+                                    onChange={inputHandler}
+                                    placeholder="Enter your password"
+                                    className="w-full px-3 py-2 pr-10 border border-gray-200 rounded-md text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#16a34a] focus:border-transparent"
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword((p) => !p)}
+                                    className="absolute inset-y-0 right-3 flex items-center text-gray-400 hover:text-gray-600"
+                                    tabIndex={-1}
+                                >
+                                    {showPassword
+                                        ? <IoEyeOutline size={18} />
+                                        : <IoEyeOffOutline size={18} />
+                                    }
+                                </button>
+                            </div>
                         </div>
 
                         <button
-                            type="submit"
+                            onClick={handleRequest}
                             disabled={loading}
                             className="w-full bg-[#16a34a] hover:bg-[#15803d] disabled:bg-gray-400 text-white font-semibold py-2.5 px-4 rounded-md text-sm transition duration-200 mt-2"
                         >
-                            {loading ? "Logging in..." : "Next"}
+                            {loading ? "Logging in..." : "Login"}
                         </button>
-                    </form>
+                    </div>
 
                     <div className="mt-4">
                         <a href="#" className="text-sm text-gray-500">

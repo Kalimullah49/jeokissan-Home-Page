@@ -1,0 +1,145 @@
+import { useState, useContext } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { IoEyeOutline } from "react-icons/io5";
+import { IoEyeOffOutline } from "react-icons/io5";
+import { AuthContext } from "../../Auth/Context";
+import { api } from "../../lib/api";
+
+const getDashboardPath = (role) => {
+    switch (role) {
+        case "ADMIN":
+            return "/adminDashboard";
+        case "FARMER":
+            return "/farmerDashboard";
+        case "RETAILER":
+            return "/retailerDashboard";
+        case "RIDER":
+            return "/riderDashboard";
+        case "WAREHOUSE_MANAGER":
+            return "/warehouseDashboard";
+        default:
+            return "/login";
+    }
+};
+
+const Login = () => {
+    const [data, setData] = useState({ email: "", password: "" });
+    const [showPassword, setShowPassword] = useState(false);
+    const { setUser } = useContext(AuthContext);
+    const navigate = useNavigate();
+
+    const inputHandler = (e) => {
+        const { name, value } = e.target;
+        setData((prev) => ({ ...prev, [name]: value }));
+    };
+
+    const handleRequest = async () => {
+        try {
+            const response = await api.post("/api/auth/login", {
+                email: data.email,
+                password: data.password,
+            });
+
+            console.log("Response:", response.data);
+
+            let parsed;
+            if (typeof response.data === "string") {
+                parsed = Object.fromEntries(
+                    response.data
+                        .replace(/[{}]/g, "")
+                        .split(", ")
+                        .map((entry) => entry.split("="))
+                );
+            } else {
+                parsed = response.data || {};
+            }
+
+            const userObj = {
+                name: parsed.name,
+                email: parsed.email,
+                role: parsed.role,
+                userId: parsed.userId || null,
+            };
+
+            if (parsed.token) {
+                localStorage.setItem("token", parsed.token);
+            }
+
+            setUser(userObj);
+            localStorage.setItem("user", JSON.stringify(userObj));
+
+            const path = getDashboardPath(parsed.role);
+            navigate(path);
+        } catch (error) {
+            console.log("getting the error while login", error);
+            alert("Login failed. Please check email and password.");
+        }
+    };
+
+    return (
+        <>
+            <div className="bg-gray-100 h-screen flex justify-center items-center">
+                <div className="bg-white h-[80vh] sm:h-2/3 lg:h-2/4 w-11/12 sm:w-3/4 lg:w-1/2 text-center p-10">
+                    <h1 className="text-xl text-[#136D15] font-semibold">Login</h1>
+                    <p className="mb-7">Enter all the required details to login in the JEO Kissan Platform.</p>
+
+                    <div className="flex flex-col gap-4 items-center">
+                        <input
+                            onChange={inputHandler}
+                            name="email"
+                            type="text"
+                            placeholder="Enter the email address"
+                            className="w-1/2 px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+
+                        <div className="w-1/2" style={{ display: "flex", alignItems: "center" }}>
+                            <input
+                                onChange={inputHandler}
+                                name="password"
+                                type={showPassword ? "text" : "password"}
+                                placeholder="Enter the password"
+                                className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            />
+
+                            {showPassword ? (
+                                <IoEyeOutline
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    style={{ transform: "translateX(-1.5rem)" }}
+                                />
+                            ) : (
+                                <IoEyeOffOutline
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    style={{ transform: "translateX(-1.5rem)" }}
+                                />
+                            )}
+                        </div>
+                    </div>
+
+                    <button
+                        onClick={handleRequest}
+                        style={{
+                            backgroundColor: "#136D15",
+                            color: "white",
+                            padding: "0.3rem",
+                            borderStyle: "none",
+                            marginTop: "2rem",
+                            marginBottom: "2rem",
+                        }}
+                    >
+                        Login
+                    </button>
+
+                    <p>
+                        Donot have an account?{" "}
+                        <Link to="/register" className="text-orange-500 font-semibold">
+                            Click here
+                        </Link>{" "}
+                        to SignUp.
+                    </p>
+                </div>
+            </div>
+        </>
+    );
+};
+
+export default Login;
