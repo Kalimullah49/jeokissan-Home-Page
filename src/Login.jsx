@@ -78,16 +78,16 @@ const Login = () => {
     };
 
     return (
-        <div className="min-h-screen flex flex-col md:flex-row bg-white">
+        <div className="h-screen overflow-hidden flex flex-col md:flex-row bg-white">
             {/* Left Pane */}
             <div
-                className="hidden md:flex flex-none bg-cover bg-center relative overflow-hidden rounded-2xl my-4 ml-4"
-                style={{ backgroundImage: "url('/farm-bg.png')", width: "56.25vh", backgroundPosition: "center top" }}
+                className="hidden md:flex flex-none bg-cover bg-center relative overflow-hidden rounded-2xl my-3 ml-3"
+                style={{ backgroundImage: "url('/farm-bg.png')", width: "44vh", backgroundPosition: "center top" }}
             >
             </div>
 
             {/* Right Pane */}
-            <div className="w-full md:flex-1 relative min-h-screen flex flex-col bg-[#f7f7f4] rounded-2xl my-4 mr-4 ml-2">
+            <div className="w-full md:flex-1 relative h-full flex flex-col bg-[#f7f7f4] rounded-2xl my-3 mr-3 ml-2 overflow-y-auto">
                 {/* Form — upper-centered, matching reference */}
                 <div className="flex flex-col items-center w-full pt-[18vh] pb-20 px-8">
                     <div className="w-full max-w-[360px]">

@@ -45,16 +45,16 @@ const Registration = () => {
     };
 
     return (
-        <div className="min-h-screen flex flex-col md:flex-row bg-white">
+        <div className="h-screen overflow-hidden flex flex-col md:flex-row bg-white">
             {/* Left Pane */}
             <div
-                className="hidden md:flex flex-none bg-cover bg-center relative overflow-hidden rounded-2xl my-4 ml-4"
-                style={{ backgroundImage: "url('/farm-bg.png')", width: "56.25vh", backgroundPosition: "center top" }}
+                className="hidden md:flex flex-none bg-cover bg-center relative overflow-hidden rounded-2xl my-3 ml-3"
+                style={{ backgroundImage: "url('/farm-bg.png')", width: "44vh", backgroundPosition: "center top" }}
             >
             </div>
 
             {/* Right Pane */}
-            <div className="w-full md:flex-1 relative flex min-h-screen bg-[#f7f7f4] rounded-2xl my-4 mr-4 ml-2">
+            <div className="w-full md:flex-1 relative flex h-full bg-[#f7f7f4] rounded-2xl my-3 mr-3 ml-2 overflow-y-auto">
                 <div className="m-auto w-full max-w-[400px] px-8 py-12">
                     <h2 className="text-3xl font-bold text-gray-900 mb-1">
                         Sign up to Jeokissan
