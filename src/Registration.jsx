@@ -53,17 +53,15 @@ const Registration = () => {
             >
                 <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
                 <div className="relative z-10 flex flex-col items-center pt-12 w-full px-8">
-                    <div className="bg-green-600 rounded-full p-3 mb-4">
-                        <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 008 20C19 20 22 3 22 3c-1 2-8 2-8 2 0-3 4-3 4-3C14 1 10 3 9 6c-1 2.5-.5 5 1 6.5C12 9 17 8 17 8z" />
-                        </svg>
-                    </div>
-                    <h1 className="text-white text-2xl font-semibold text-center leading-snug">
-                        Empowering{" "}
-                        <span className="text-sky-400">Agriculture,</span>
-                        <br />
-                        Connecting Markets
+                    <h1 className="text-white text-4xl font-black text-center tracking-wide mb-3">
+                        JEO KISSAN
                     </h1>
+                    <p className="text-green-400 text-sm font-bold text-center uppercase tracking-widest mb-4">
+                        Optimizing the Supply Chain<br />Through Digitization
+                    </p>
+                    <p className="text-white/80 text-sm text-center leading-relaxed">
+                        Bringing farmers, retailers, warehouses, transporters and consumers together on a single connected platform.
+                    </p>
                 </div>
             </div>
 
