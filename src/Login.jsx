@@ -99,92 +99,95 @@ const Login = () => {
             </div>
 
             {/* Right Pane */}
-            <div className="w-full md:w-1/2 relative flex min-h-screen">
-                <div className="m-auto w-full max-w-[400px] px-8 py-12">
-                    <h2 className="text-3xl font-bold text-gray-900 mb-1">
-                        Login to Jeokissan
-                    </h2>
-                    <p className="text-gray-500 text-sm mb-7">
-                        To use jeokissan, please log in using your email &amp; password.
-                    </p>
+            <div className="w-full md:w-1/2 relative min-h-screen bg-white flex flex-col">
+                {/* Form — upper-centered, matching reference */}
+                <div className="flex flex-col items-center w-full pt-[18vh] pb-20 px-8">
+                    <div className="w-full max-w-[360px]">
+                        <h2 className="text-[1.75rem] font-bold text-gray-900 mb-1 leading-tight">
+                            Login to Jeokissan
+                        </h2>
+                        <p className="text-gray-400 text-xs mb-6 leading-snug">
+                            To use jeokissan, please log in using your email &amp; password.
+                        </p>
 
-                    {error && (
-                        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-5 text-sm">
-                            {error}
-                        </div>
-                    )}
-
-                    <div className="space-y-4">
-                        {/* Email */}
-                        <div>
-                            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                                Email <span className="text-red-500">*</span>
-                            </label>
-                            <input
-                                id="email"
-                                name="email"
-                                type="text"
-                                value={data.email}
-                                onChange={inputHandler}
-                                placeholder="Enter your email address"
-                                className="w-full px-3 py-2 border border-gray-200 rounded-md text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#16a34a] focus:border-transparent"
-                            />
-                        </div>
-
-                        {/* Password */}
-                        <div>
-                            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
-                                Password <span className="text-red-500">*</span>
-                            </label>
-                            <div className="relative">
-                                <input
-                                    id="password"
-                                    name="password"
-                                    type={showPassword ? "text" : "password"}
-                                    value={data.password}
-                                    onChange={inputHandler}
-                                    placeholder="Enter your password"
-                                    className="w-full px-3 py-2 pr-10 border border-gray-200 rounded-md text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#16a34a] focus:border-transparent"
-                                />
-                                <button
-                                    type="button"
-                                    onClick={() => setShowPassword((p) => !p)}
-                                    className="absolute inset-y-0 right-3 flex items-center text-gray-400 hover:text-gray-600"
-                                    tabIndex={-1}
-                                >
-                                    {showPassword
-                                        ? <IoEyeOutline size={18} />
-                                        : <IoEyeOffOutline size={18} />
-                                    }
-                                </button>
+                        {error && (
+                            <div className="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded mb-4 text-xs">
+                                {error}
                             </div>
+                        )}
+
+                        <div className="space-y-3">
+                            {/* Email */}
+                            <div>
+                                <label htmlFor="email" className="block text-[11px] font-medium text-gray-600 mb-[3px]">
+                                    Email <span className="text-red-500">*</span>
+                                </label>
+                                <input
+                                    id="email"
+                                    name="email"
+                                    type="text"
+                                    value={data.email}
+                                    onChange={inputHandler}
+                                    placeholder="Your email address"
+                                    className="w-full px-3 py-[7px] border border-gray-200 rounded text-xs text-gray-700 placeholder-gray-300 focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
+                                />
+                            </div>
+
+                            {/* Password */}
+                            <div>
+                                <label htmlFor="password" className="block text-[11px] font-medium text-gray-600 mb-[3px]">
+                                    Password <span className="text-red-500">*</span>
+                                </label>
+                                <div className="relative">
+                                    <input
+                                        id="password"
+                                        name="password"
+                                        type={showPassword ? "text" : "password"}
+                                        value={data.password}
+                                        onChange={inputHandler}
+                                        placeholder="Your password"
+                                        className="w-full px-3 py-[7px] pr-9 border border-gray-200 rounded text-xs text-gray-700 placeholder-gray-300 focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowPassword((p) => !p)}
+                                        className="absolute inset-y-0 right-2.5 flex items-center text-gray-300 hover:text-gray-500"
+                                        tabIndex={-1}
+                                    >
+                                        {showPassword
+                                            ? <IoEyeOutline size={14} />
+                                            : <IoEyeOffOutline size={14} />
+                                        }
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button
+                                onClick={handleRequest}
+                                disabled={loading}
+                                className="w-full bg-[#16a34a] hover:bg-[#15803d] disabled:bg-gray-300 text-white font-medium py-2 px-4 rounded text-sm tracking-wide transition duration-150 mt-1"
+                            >
+                                {loading ? "Logging in..." : "Login"}
+                            </button>
                         </div>
 
-                        <button
-                            onClick={handleRequest}
-                            disabled={loading}
-                            className="w-full bg-[#16a34a] hover:bg-[#15803d] disabled:bg-gray-400 text-white font-semibold py-2.5 px-4 rounded-md text-sm transition duration-200 mt-2"
-                        >
-                            {loading ? "Logging in..." : "Login"}
-                        </button>
-                    </div>
-
-                    <div className="mt-4">
-                        <a href="#" className="text-sm text-gray-500">
-                            Forgot password?{" "}
-                            <span className="text-blue-600 hover:underline">Reset</span>
-                        </a>
+                        <div className="mt-3">
+                            <a href="#" className="text-[11px] text-gray-400 hover:text-gray-600">
+                                Forgot password?{" "}
+                                <span className="text-blue-500 hover:underline">Reset</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
                 {/* Absolute footer */}
-                <div className="absolute bottom-8 left-8 right-8 flex justify-between items-center">
-                    <p className="text-xs text-gray-400">
+                <div className="absolute bottom-6 left-8 right-8 flex justify-between items-center">
+                    <p className="text-[10px] text-gray-300">
                         All rights reserved Copyright © 2026 Jeokissan
                     </p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-[10px] text-gray-400">
                         Don&apos;t have an account?{" "}
-                        <Link to="/" className="text-blue-600 hover:underline">
+                        <Link to="/" className="text-blue-500 hover:underline">
                             Create account
                         </Link>
                     </p>
