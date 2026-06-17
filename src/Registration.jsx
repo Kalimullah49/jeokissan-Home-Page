@@ -71,10 +71,10 @@ const Registration = () => {
             <div className="w-full md:w-1/2 relative flex min-h-screen">
                 <div className="m-auto w-full max-w-[400px] px-8 py-12">
                     <h2 className="text-3xl font-bold text-gray-900 mb-1">
-                        Sign up to CropsDex
+                        Sign up to Jeokissan
                     </h2>
                     <p className="text-gray-500 text-sm mb-7">
-                        Create an account to start using CropsDex.
+                        Create an account to start using Jeokissan.
                     </p>
 
                     {error && (
