@@ -196,20 +196,21 @@ const Registration = () => {
                             >
                                 {loading ? "Creating account..." : "Create Account"}
                             </button>
+
+                            <p className="text-[10px] text-gray-400 text-right">
+                                Already have an account?{" "}
+                                <Link to="/login" className="text-blue-500 hover:underline">
+                                    Log in
+                                </Link>
+                            </p>
                         </form>
                     </div>
                 </div>
 
                 {/* Static footer */}
-                <div className="shrink-0 px-6 py-3 flex justify-between items-center border-t border-gray-100">
+                <div className="shrink-0 px-6 py-3 border-t border-gray-100">
                     <p className="text-[10px] text-gray-300">
                         All rights reserved Copyright © 2026 Jeokissan
-                    </p>
-                    <p className="text-[10px] text-gray-400">
-                        Already have an account?{" "}
-                        <Link to="/login" className="text-blue-500 hover:underline">
-                            Log in
-                        </Link>
                     </p>
                 </div>
             </div>
