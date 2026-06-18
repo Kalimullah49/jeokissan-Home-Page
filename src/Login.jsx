@@ -82,37 +82,8 @@ const Login = () => {
             {/* Left Pane */}
             <div
                 className="hidden md:flex w-1/3 flex-none bg-cover bg-center relative overflow-hidden rounded-2xl my-3 ml-3"
-                style={{ backgroundImage: "url('/farm-bg.png')", backgroundPosition: "center top" }}
+                style={{ backgroundImage: "url('/jeokissan-bg.png')", backgroundPosition: "center top" }}
             >
-                {/* Text overlay */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
-                    <div className="bg-white/70 backdrop-blur-sm rounded-2xl px-4 py-5 w-full max-w-[200px]">
-                        {/* Leaf icon */}
-                        <div className="flex justify-center mb-1 text-[#4a5c1a]">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M17 8C8 10 5.9 16.17 3.82 21L5.71 22L7 19C7.89 19.54 9.28 20 11 20C19 20 21 12 21 12C21 12 19 6 17 8Z"/>
-                            </svg>
-                        </div>
-                        {/* Brand name */}
-                        <h1 className="text-2xl font-black text-[#2c3a0e] leading-tight tracking-widest uppercase">
-                            Jeo Kissan
-                        </h1>
-                        {/* Tagline */}
-                        <p className="mt-1.5 text-[0.5rem] font-bold tracking-[0.1em] uppercase text-[#6b7c2a] leading-snug">
-                            Optimizing the Supply Chain<br />Through Digitization
-                        </p>
-                        {/* Divider leaf */}
-                        <div className="flex justify-center my-2 text-[#4a5c1a] opacity-60">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M17 8C8 10 5.9 16.17 3.82 21L5.71 22L7 19C7.89 19.54 9.28 20 11 20C19 20 21 12 21 12C21 12 19 6 17 8Z"/>
-                            </svg>
-                        </div>
-                        {/* Description */}
-                        <p className="text-[0.55rem] text-[#2c3a0e] leading-relaxed font-medium">
-                            Bringing farmers, retailers, warehouses, transporters and consumers together on a single connected platform.
-                        </p>
-                    </div>
-                </div>
             </div>
 
             {/* Right Pane */}
