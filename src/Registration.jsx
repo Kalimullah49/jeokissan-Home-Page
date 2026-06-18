@@ -54,9 +54,15 @@ const Registration = () => {
             </div>
 
             {/* Right Pane */}
-            <div className="w-full md:flex-1 h-full flex flex-col bg-[#f7f7f4] rounded-2xl my-3 mr-3 ml-2 overflow-hidden">
+            <div
+                className="w-full md:flex-1 h-full flex flex-col rounded-2xl my-3 mr-3 ml-2 overflow-hidden relative bg-cover bg-center"
+                style={{ backgroundImage: "url('/jeokissan-bg.png')", backgroundPosition: "50% 100%" }}
+            >
+                {/* White overlay so form stays readable */}
+                <div className="absolute inset-0 bg-[#f7f7f4]/94"></div>
+
                 {/* Scrollable form area */}
-                <div className="flex-1 overflow-y-auto px-8 py-4 flex items-center justify-center">
+                <div className="relative z-10 flex-1 overflow-y-auto px-8 py-4 flex items-center justify-center">
                     <div className="w-full max-w-[400px]">
                         {/* Header accent */}
                         <div className="flex items-center gap-2 mb-3">

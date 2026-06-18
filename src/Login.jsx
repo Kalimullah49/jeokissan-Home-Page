@@ -87,9 +87,15 @@ const Login = () => {
             </div>
 
             {/* Right Pane */}
-            <div className="w-full md:flex-1 h-full flex flex-col bg-[#f7f7f4] rounded-2xl my-3 mr-3 ml-2 overflow-hidden">
+            <div
+                className="w-full md:flex-1 h-full flex flex-col rounded-2xl my-3 mr-3 ml-2 overflow-hidden relative bg-cover bg-center"
+                style={{ backgroundImage: "url('/jeokissan-bg.png')", backgroundPosition: "50% 100%" }}
+            >
+                {/* White overlay so form stays readable */}
+                <div className="absolute inset-0 bg-[#f7f7f4]/94"></div>
+
                 {/* Form — flex-1 centers it vertically in remaining space */}
-                <div className="flex-1 flex items-center justify-center px-6 py-6 overflow-y-auto">
+                <div className="relative z-10 flex-1 flex items-center justify-center px-6 py-6 overflow-y-auto">
                     <div className="w-full max-w-[340px]">
                         <h2 className="text-2xl font-bold text-gray-900 mb-1 leading-tight">
                             Login to Jeokissan
