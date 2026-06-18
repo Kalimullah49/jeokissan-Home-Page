@@ -69,7 +69,7 @@ const Registration = () => {
                             <div className="w-1 h-7 bg-[#16a34a] rounded-full"></div>
                             <div>
                                 <h2 className="text-[1.35rem] font-bold text-gray-900 leading-tight">
-                                    Sign up to Jeokissan
+                                    Sign up to Jeo Kissan
                                 </h2>
                                 <p className="text-gray-400 text-[11px]">
                                     Create your account to get started.
@@ -218,7 +218,7 @@ const Registration = () => {
 
                             <div className="flex justify-between items-center pt-1">
                                 <p className="text-[10px] text-gray-400">
-                                    © 2026 Jeokissan. All rights reserved.
+                                    © 2026 Jeo Kissan. All rights reserved.
                                 </p>
                                 <p className="text-[10px] text-gray-400">
                                     Already have an account?{" "}

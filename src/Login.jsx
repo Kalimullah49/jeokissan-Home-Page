@@ -103,7 +103,7 @@ const Login = () => {
                             <div className="w-1 h-8 bg-[#16a34a] rounded-full"></div>
                             <div>
                                 <h2 className="text-[1.35rem] font-bold text-gray-900 leading-tight">
-                                    Login to Jeokissan
+                                    Login to Jeo Kissan
                                 </h2>
                                 <p className="text-gray-400 text-[11px]">
                                     Welcome back! Please enter your credentials.
@@ -179,7 +179,7 @@ const Login = () => {
                             {/* Bottom links */}
                             <div className="flex justify-between items-center pt-1">
                                 <p className="text-[10px] text-gray-400">
-                                    © 2026 Jeokissan. All rights reserved.
+                                    © 2026 Jeo Kissan. All rights reserved.
                                 </p>
                                 <p className="text-[10px] text-gray-400">
                                     No account?{" "}
