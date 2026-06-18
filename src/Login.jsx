@@ -160,13 +160,6 @@ const Login = () => {
                                 </div>
                             </div>
 
-                            {/* Forgot password */}
-                            <div className="text-right">
-                                <a href="#" className="text-[11px] text-[#16a34a] hover:underline font-medium">
-                                    Forgot password?
-                                </a>
-                            </div>
-
                             {/* Button */}
                             <button
                                 onClick={handleRequest}
@@ -175,6 +168,13 @@ const Login = () => {
                             >
                                 {loading ? "Logging in..." : "Login"}
                             </button>
+
+                            {/* Forgot password */}
+                            <div className="text-center">
+                                <a href="#" className="text-[11px] text-[#16a34a] hover:underline font-medium">
+                                    Forgot password?
+                                </a>
+                            </div>
 
                             {/* Bottom links */}
                             <div className="flex justify-between items-center pt-1">
