@@ -169,18 +169,11 @@ const Login = () => {
                                 {loading ? "Logging in..." : "Login"}
                             </button>
 
-                            {/* Forgot password */}
-                            <div className="text-center">
+                            {/* Bottom links */}
+                            <div className="flex justify-between items-center pt-3">
                                 <a href="#" className="text-[11px] text-[#16a34a] hover:underline font-medium">
                                     Forgot password?
                                 </a>
-                            </div>
-
-                            {/* Bottom links */}
-                            <div className="flex justify-between items-center pt-1">
-                                <p className="text-[10px] text-gray-400">
-                                    © 2026 Jeo Kissan. All rights reserved.
-                                </p>
                                 <p className="text-[10px] text-gray-400">
                                     No account?{" "}
                                     <Link to="/" className="text-[#16a34a] font-semibold hover:underline">
