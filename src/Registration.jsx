@@ -58,8 +58,8 @@ const Registration = () => {
                 className="w-full md:flex-1 h-full flex flex-col rounded-2xl my-3 mr-3 ml-2 overflow-hidden relative bg-cover bg-center"
                 style={{ backgroundImage: "url('/form-bg.png')", backgroundPosition: "center center" }}
             >
-                {/* White overlay so form stays readable */}
-                <div className="absolute inset-0 bg-white/82"></div>
+                {/* Gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/88 to-green-50/80"></div>
 
                 {/* Scrollable form area */}
                 <div className="relative z-10 flex-1 overflow-y-auto px-8 py-4 flex items-center justify-center">
