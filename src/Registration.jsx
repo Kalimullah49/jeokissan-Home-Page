@@ -56,26 +56,33 @@ const Registration = () => {
             {/* Right Pane */}
             <div className="w-full md:flex-1 h-full flex flex-col bg-[#f7f7f4] rounded-2xl my-3 mr-3 ml-2 overflow-hidden">
                 {/* Scrollable form area */}
-                <div className="flex-1 overflow-y-auto px-6 py-5 flex items-start justify-center">
-                    <div className="w-full max-w-[380px]">
-                        <h2 className="text-2xl font-bold text-gray-900 mb-0.5">
-                            Sign up to Jeokissan
-                        </h2>
-                        <p className="text-gray-400 text-xs mb-4">
-                            Create an account to start using Jeokissan.
-                        </p>
+                <div className="flex-1 overflow-y-auto px-8 py-4 flex items-center justify-center">
+                    <div className="w-full max-w-[400px]">
+                        {/* Header accent */}
+                        <div className="flex items-center gap-2 mb-3">
+                            <div className="w-1 h-7 bg-[#16a34a] rounded-full"></div>
+                            <div>
+                                <h2 className="text-[1.35rem] font-bold text-gray-900 leading-tight">
+                                    Sign up to Jeokissan
+                                </h2>
+                                <p className="text-gray-400 text-[11px]">
+                                    Create your account to get started.
+                                </p>
+                            </div>
+                        </div>
 
                         {error && (
-                            <div className="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded mb-3 text-xs">
+                            <div className="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-lg mb-3 text-xs">
                                 {error}
                             </div>
                         )}
 
-                        <form onSubmit={handleSubmit} className="space-y-2.5">
-                            <div className="grid grid-cols-2 gap-3">
+                        <form onSubmit={handleSubmit} className="space-y-2">
+                            {/* Name row */}
+                            <div className="grid grid-cols-2 gap-2.5">
                                 <div>
-                                    <label htmlFor="firstname" className="block text-[11px] font-medium text-gray-600 mb-[3px]">
-                                        First Name <span className="text-red-500">*</span>
+                                    <label htmlFor="firstname" className="block text-[11px] font-semibold text-gray-500 mb-[3px] uppercase tracking-wide">
+                                        First Name <span className="text-red-400">*</span>
                                     </label>
                                     <input
                                         type="text"
@@ -84,13 +91,13 @@ const Registration = () => {
                                         value={formData.firstname}
                                         onChange={handleChange}
                                         placeholder="First name"
-                                        className="w-full px-3 py-1.5 border border-gray-200 rounded text-xs placeholder-gray-300 bg-white focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
+                                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-xs text-gray-700 placeholder-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/30 focus:border-[#16a34a] transition"
                                         required
                                     />
                                 </div>
                                 <div>
-                                    <label htmlFor="lastname" className="block text-[11px] font-medium text-gray-600 mb-[3px]">
-                                        Last Name <span className="text-red-500">*</span>
+                                    <label htmlFor="lastname" className="block text-[11px] font-semibold text-gray-500 mb-[3px] uppercase tracking-wide">
+                                        Last Name <span className="text-red-400">*</span>
                                     </label>
                                     <input
                                         type="text"
@@ -99,54 +106,57 @@ const Registration = () => {
                                         value={formData.lastname}
                                         onChange={handleChange}
                                         placeholder="Last name"
-                                        className="w-full px-3 py-1.5 border border-gray-200 rounded text-xs placeholder-gray-300 bg-white focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
+                                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-xs text-gray-700 placeholder-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/30 focus:border-[#16a34a] transition"
                                         required
                                     />
                                 </div>
                             </div>
 
-                            <div>
-                                <label htmlFor="email" className="block text-[11px] font-medium text-gray-600 mb-[3px]">
-                                    Email <span className="text-red-500">*</span>
-                                </label>
-                                <input
-                                    type="email"
-                                    id="email"
-                                    name="email"
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    placeholder="Your email address"
-                                    className="w-full px-3 py-1.5 border border-gray-200 rounded text-xs placeholder-gray-300 bg-white focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
-                                    required
-                                />
+                            {/* Email & Mobile row */}
+                            <div className="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label htmlFor="email" className="block text-[11px] font-semibold text-gray-500 mb-[3px] uppercase tracking-wide">
+                                        Email <span className="text-red-400">*</span>
+                                    </label>
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        name="email"
+                                        value={formData.email}
+                                        onChange={handleChange}
+                                        placeholder="you@email.com"
+                                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-xs text-gray-700 placeholder-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/30 focus:border-[#16a34a] transition"
+                                        required
+                                    />
+                                </div>
+                                <div>
+                                    <label htmlFor="contactnumber" className="block text-[11px] font-semibold text-gray-500 mb-[3px] uppercase tracking-wide">
+                                        Mobile <span className="text-red-400">*</span>
+                                    </label>
+                                    <input
+                                        type="tel"
+                                        id="contactnumber"
+                                        name="contactnumber"
+                                        value={formData.contactnumber}
+                                        onChange={handleChange}
+                                        placeholder="+92 300 0000000"
+                                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-xs text-gray-700 placeholder-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/30 focus:border-[#16a34a] transition"
+                                        required
+                                    />
+                                </div>
                             </div>
 
+                            {/* Role */}
                             <div>
-                                <label htmlFor="contactnumber" className="block text-[11px] font-medium text-gray-600 mb-[3px]">
-                                    Mobile Number <span className="text-red-500">*</span>
-                                </label>
-                                <input
-                                    type="tel"
-                                    id="contactnumber"
-                                    name="contactnumber"
-                                    value={formData.contactnumber}
-                                    onChange={handleChange}
-                                    placeholder="Your mobile number"
-                                    className="w-full px-3 py-1.5 border border-gray-200 rounded text-xs placeholder-gray-300 bg-white focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
-                                    required
-                                />
-                            </div>
-
-                            <div>
-                                <label htmlFor="role" className="block text-[11px] font-medium text-gray-600 mb-[3px]">
-                                    Select Role <span className="text-red-500">*</span>
+                                <label htmlFor="role" className="block text-[11px] font-semibold text-gray-500 mb-[3px] uppercase tracking-wide">
+                                    Role <span className="text-red-400">*</span>
                                 </label>
                                 <select
                                     id="role"
                                     name="role"
                                     value={formData.role}
                                     onChange={handleChange}
-                                    className="w-full px-3 py-1.5 border border-gray-200 rounded text-xs bg-white text-gray-500 focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
+                                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-xs bg-white text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#16a34a]/30 focus:border-[#16a34a] transition"
                                     required
                                 >
                                     <option value="">Select your role</option>
@@ -157,53 +167,56 @@ const Registration = () => {
                                 </select>
                             </div>
 
-                            <div>
-                                <label htmlFor="password" className="block text-[11px] font-medium text-gray-600 mb-[3px]">
-                                    Password <span className="text-red-500">*</span>
-                                </label>
-                                <input
-                                    type="password"
-                                    id="password"
-                                    name="password"
-                                    value={formData.password}
-                                    onChange={handleChange}
-                                    placeholder="Your password"
-                                    className="w-full px-3 py-1.5 border border-gray-200 rounded text-xs placeholder-gray-300 bg-white focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
-                                    required
-                                />
+                            {/* Password row */}
+                            <div className="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label htmlFor="password" className="block text-[11px] font-semibold text-gray-500 mb-[3px] uppercase tracking-wide">
+                                        Password <span className="text-red-400">*</span>
+                                    </label>
+                                    <input
+                                        type="password"
+                                        id="password"
+                                        name="password"
+                                        value={formData.password}
+                                        onChange={handleChange}
+                                        placeholder="Create password"
+                                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-xs text-gray-700 placeholder-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/30 focus:border-[#16a34a] transition"
+                                        required
+                                    />
+                                </div>
+                                <div>
+                                    <label htmlFor="confirmPassword" className="block text-[11px] font-semibold text-gray-500 mb-[3px] uppercase tracking-wide">
+                                        Confirm <span className="text-red-400">*</span>
+                                    </label>
+                                    <input
+                                        type="password"
+                                        id="confirmPassword"
+                                        name="confirmPassword"
+                                        value={formData.confirmPassword}
+                                        onChange={handleChange}
+                                        placeholder="Repeat password"
+                                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-xs text-gray-700 placeholder-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/30 focus:border-[#16a34a] transition"
+                                        required
+                                    />
+                                </div>
                             </div>
 
-                            <div>
-                                <label htmlFor="confirmPassword" className="block text-[11px] font-medium text-gray-600 mb-[3px]">
-                                    Confirm Password <span className="text-red-500">*</span>
-                                </label>
-                                <input
-                                    type="password"
-                                    id="confirmPassword"
-                                    name="confirmPassword"
-                                    value={formData.confirmPassword}
-                                    onChange={handleChange}
-                                    placeholder="Confirm your password"
-                                    className="w-full px-3 py-1.5 border border-gray-200 rounded text-xs placeholder-gray-300 bg-white focus:outline-none focus:ring-1 focus:ring-[#16a34a] focus:border-[#16a34a]"
-                                    required
-                                />
-                            </div>
-
+                            {/* Submit */}
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="w-full bg-[#16a34a] hover:bg-[#15803d] disabled:bg-gray-400 text-white font-medium py-2 px-4 rounded text-sm transition duration-200"
+                                className="w-full bg-[#16a34a] hover:bg-[#15803d] disabled:bg-gray-300 text-white font-semibold py-2.5 px-4 rounded-lg text-sm tracking-wide shadow-sm hover:shadow-md transition duration-200 mt-1"
                             >
                                 {loading ? "Creating account..." : "Create Account"}
                             </button>
 
-                            <div className="flex justify-between items-center mt-3">
-                                <p className="text-[10px] text-gray-900">
-                                    All rights reserved Copyright © 2026 Jeokissan
+                            <div className="flex justify-between items-center pt-1">
+                                <p className="text-[10px] text-gray-400">
+                                    © 2026 Jeokissan. All rights reserved.
                                 </p>
                                 <p className="text-[10px] text-gray-400">
                                     Already have an account?{" "}
-                                    <Link to="/login" className="text-blue-500 hover:underline">
+                                    <Link to="/login" className="text-[#16a34a] font-semibold hover:underline">
                                         Log in
                                     </Link>
                                 </p>
