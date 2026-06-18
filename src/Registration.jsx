@@ -49,7 +49,7 @@ const Registration = () => {
             {/* Left Pane */}
             <div
                 className="hidden md:flex w-1/3 flex-none bg-cover bg-center relative overflow-hidden rounded-2xl my-3 ml-3"
-                style={{ backgroundImage: "url('/jeokissan-bg.png')", backgroundPosition: "65% top" }}
+                style={{ backgroundImage: "url('/jeokissan-bg.png')", backgroundPosition: "35% top" }}
             >
             </div>
 
