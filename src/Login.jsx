@@ -98,6 +98,12 @@ const Login = () => {
                 <div className="relative z-10 flex-1 flex items-center justify-center px-8 py-6 overflow-y-auto">
                     <div className="w-full max-w-[360px]">
 
+                        {/* Back to Home */}
+                        <Link to="/" className="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-[#16a34a] transition-colors mb-6 group">
+                            <svg className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
+                            Back to Home
+                        </Link>
+
                         {/* Header accent */}
                         <div className="flex items-center gap-2 mb-5">
                             <div className="w-1 h-8 bg-[#16a34a] rounded-full"></div>

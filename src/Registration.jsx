@@ -64,6 +64,12 @@ const Registration = () => {
                 {/* Scrollable form area */}
                 <div className="relative z-10 flex-1 overflow-y-auto px-8 py-4 flex items-center justify-center">
                     <div className="w-full max-w-[400px]">
+                        {/* Back to Home */}
+                        <Link to="/" className="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-[#16a34a] transition-colors mb-4 group">
+                            <svg className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
+                            Back to Home
+                        </Link>
+
                         {/* Header accent */}
                         <div className="flex items-center gap-2 mb-3">
                             <div className="w-1 h-7 bg-[#16a34a] rounded-full"></div>
