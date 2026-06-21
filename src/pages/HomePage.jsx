@@ -10,6 +10,7 @@ import {
   MdInventory, MdLocalShipping, MdPayment, MdAnalytics,
 } from "react-icons/md";
 import AnimatedCounter from "../components/AnimatedCounter";
+import Navbar from "../components/Navbar";
 
 function useInView(threshold = 0.15) {
   const ref = useRef(null);
@@ -642,6 +643,7 @@ function Footer() {
 export default function HomePage() {
   return (
     <div className="font-sans">
+      <Navbar />
       <Hero />
       <HowItWorks />
       <Benefits />
