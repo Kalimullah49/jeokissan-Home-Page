@@ -1,0 +1,147 @@
+Create an "About Us" page for JeoKissan that follows the existing homepage and FAQ page design system.
+
+IMPORTANT:
+
+* The Homepage already exists.
+* The FAQ page already exists.
+* Do NOT redesign the navbar, footer, colors, typography, spacing, or overall design system.
+* Reuse the same UI components, branding, visual style, animations, card styles, and layout patterns already used throughout the website.
+* Ensure the About Us page feels like a natural extension of the existing website.
+
+---
+
+## PAGE PURPOSE
+
+The About Us page should explain:
+
+* Who JeoKissan is
+* Our Vision
+* Our Mission
+* Problems we are solving
+* Our Solution
+* Our Impact
+
+The design should focus on storytelling, trust, innovation, and agricultural transformation.
+
+---
+
+## SECTION 1: PAGE HERO
+
+Headline:
+Transforming Agriculture Through Technology
+
+Subheadline:
+JeoKissan is building a connected agricultural ecosystem that empowers farmers, retailers, warehouses, logistics providers, and consumers through digitization and smart supply chain management.
+
+Include:
+
+* Agriculture-themed visual
+* Modern illustration or image
+* Subtle background effects
+
+---
+
+## SECTION 2: WHO WE ARE
+
+Title:
+Who We Are
+
+Content:
+JeoKissan is an innovative agricultural ecosystem designed to solve critical supply chain challenges using advanced technology and modern management systems.
+
+Our platform digitally connects farmers, retailers, warehouses, transporters, and consumers, creating a more transparent, efficient, and profitable agricultural network.
+
+Use a modern two-column layout with image and content.
+
+---
+
+## SECTION 3: VISION & MISSION
+
+Display two premium cards side-by-side.
+
+Card 1:
+Our Vision
+
+We envision a technology-driven agricultural ecosystem that transforms traditional supply chains by directly connecting producers, retailers, and consumers while increasing efficiency and profitability.
+
+Card 2:
+Our Mission
+
+Our mission is to improve profitability for all stakeholders, especially farmers, by reducing dependency on middlemen, eliminating inefficiencies, and creating a transparent marketplace.
+
+---
+
+## SECTION 4: THE PROBLEM WE ARE SOLVING
+
+Title:
+Challenges in Traditional Agriculture
+
+Display the following challenges as modern cards:
+
+* Multiple intermediaries reduce farmer profits.
+* Long and expensive supply chains.
+* No direct farmer-to-retailer connection.
+* Unstable supply and pricing.
+* Lack of transparency.
+* Poor coordination among stakeholders.
+* Manual processes and outdated systems.
+* Limited visibility into inventory and demand.
+
+---
+
+## SECTION 5: THE JEOKISSAN SOLUTION
+
+Title:
+How JeoKissan Solves These Challenges
+
+Create feature cards for:
+
+Digital Marketplace
+Farmers can list produce and retailers can order through live inventory visibility.
+
+Real-Time Insights
+Demand forecasting, availability trends, and pricing intelligence.
+
+Traceability & Trust
+Track products from farm to retailer and consumer.
+
+Transportation Management
+Real-time transport tracking, route optimization, and delivery management.
+
+---
+
+## SECTION 6: IMPACT SECTION
+
+Display statistics using the same style as the homepage.
+
+Example:
+
+5000+
+Farmers Connected
+
+50+
+Warehouses
+
+10000+
+Orders Processed
+
+95%
+On-Time Deliveries
+
+---
+
+## SECTION 7: FINAL CTA
+
+Headline:
+Join the Future of Agriculture
+
+Subheadline:
+Become part of Pakistan's growing digital agriculture ecosystem.
+
+Buttons:
+
+* Join the Ecosystem
+* Contact Us
+
+IMPORTANT:
+The About Us page must visually match the existing Homepage and FAQ page and should not introduce a different design style.

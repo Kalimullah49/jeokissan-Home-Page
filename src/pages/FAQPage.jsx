@@ -133,7 +133,7 @@ function FAQNavbar() {
   const [open, setOpen] = useState(false);
   const links = [
     { label: "Home", href: "/" },
-    { label: "About Us", href: "#" },
+    { label: "About Us", href: "/about" },
     { label: "How It Works", href: "/#how-it-works" },
     { label: "Commodities", href: "/#commodities" },
     { label: "Services", href: "#" },
