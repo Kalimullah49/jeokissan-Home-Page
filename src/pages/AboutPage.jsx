@@ -2,10 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   FaLeaf, FaTractor, FaWarehouse, FaMotorcycle, FaStore,
-  FaCheckCircle, FaBoxOpen, FaLightbulb, FaShieldAlt,
+  FaCheckCircle, FaLightbulb, FaShieldAlt,
   FaChartLine, FaTruck, FaExclamationTriangle, FaBars, FaTimes,
 } from "react-icons/fa";
-import AnimatedCounter from "../components/AnimatedCounter";
 import Navbar from "../components/Navbar";
 
 function useInView(threshold = 0.15) {
@@ -268,47 +267,6 @@ function Solutions() {
   );
 }
 
-/* ─── Impact ─────────────────────────────────────────────────── */
-const metrics = [
-  { value: 5000, suffix: "+", label: "Farmers Connected", icon: FaTractor },
-  { value: 50, suffix: "+", label: "Warehouses", icon: FaWarehouse },
-  { value: 10000, suffix: "+", label: "Orders Processed", icon: FaBoxOpen },
-  { value: 95, suffix: "%", label: "On-Time Deliveries", icon: FaCheckCircle },
-];
-
-function Impact() {
-  const [ref, visible] = useInView();
-  return (
-    <section className="py-24 bg-jeoDark" ref={ref}>
-      <div className="max-w-7xl mx-auto px-6">
-        <div className={`text-center mb-14 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-          <span className="text-green-400 font-semibold text-sm uppercase tracking-widest">Our Impact</span>
-          <h2 className="mt-2 text-3xl md:text-4xl font-extrabold text-white">
-            Numbers That Tell Our Story
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-          {metrics.map(({ value, suffix, label, icon: Icon }, i) => (
-            <div
-              key={label}
-              className={`text-center transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
-              style={{ transitionDelay: `${i * 120}ms` }}
-            >
-              <div className="w-16 h-16 bg-jeoGreen/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <Icon className="text-jeoGreen text-2xl" />
-              </div>
-              <p className="text-4xl md:text-5xl font-extrabold text-white">
-                <AnimatedCounter end={value} suffix={suffix} />
-              </p>
-              <p className="mt-2 text-green-300 font-medium">{label}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ─── Final CTA ──────────────────────────────────────────────── */
 function FinalCTA() {
@@ -357,7 +315,6 @@ export default function AboutPage() {
       <VisionMission />
       <Problems />
       <Solutions />
-      <Impact />
       <FinalCTA />
     </div>
   );
