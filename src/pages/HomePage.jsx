@@ -374,7 +374,115 @@ function Benefits() {
 }
 
 
-/* ─── Impact Metrics ────────────────────────────────────────── */
+/* ─── Dashboard ─────────────────────────────────────────────── */
+const dashFeatures = [
+  { icon: MdInventory, label: "Inventory Management", desc: "Real-time stock levels" },
+  { icon: MdLocalShipping, label: "Order Tracking", desc: "Live delivery status" },
+  { icon: MdAnalytics, label: "Retail Analytics", desc: "Sales & demand insights" },
+  { icon: MdPayment, label: "Payment Tracking", desc: "Secure transaction logs" },
+  { icon: FaWarehouse, label: "Warehouse Ops", desc: "Capacity & dispatch" },
+  { icon: FaTractor, label: "Farmer Management", desc: "Farm & crop profiles" },
+];
+
+function Dashboard() {
+  const [ref, visible] = useInView();
+  return (
+    <section id="dashboard" className="py-24 bg-jeoBg" ref={ref}>
+      <div className="max-w-7xl mx-auto px-6">
+        <div className={`text-center mb-16 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+          <span className="text-jeoGreen font-semibold text-sm uppercase tracking-widest">Platform</span>
+          <h2 className="mt-2 text-3xl md:text-4xl font-extrabold text-jeoText">
+            Manage Everything From One Dashboard
+          </h2>
+          <p className="mt-4 text-gray-500 max-w-xl mx-auto">
+            A unified command center for every stakeholder in the supply chain.
+          </p>
+        </div>
+
+        <div className={`bg-white rounded-3xl shadow-2xl border border-gray-100 overflow-hidden transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}>
+          <div className="bg-jeoDark px-6 py-4 flex items-center gap-2">
+            <span className="w-3 h-3 rounded-full bg-red-400" />
+            <span className="w-3 h-3 rounded-full bg-yellow-400" />
+            <span className="w-3 h-3 rounded-full bg-green-400" />
+            <span className="ml-4 text-white/60 text-sm font-mono">dashboard.jeokissan.pk</span>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-0">
+            <div className="md:col-span-1 bg-jeoDark/5 border-r border-gray-100 p-6">
+              <div className="space-y-1">
+                {dashFeatures.map(({ icon: Icon, label }) => (
+                  <div key={label} className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-jeoGreen/10 cursor-pointer group transition-colors">
+                    <Icon className="text-jeoGreen text-lg" />
+                    <span className="text-sm font-medium text-jeoText group-hover:text-jeoGreen">{label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="md:col-span-2 p-8 space-y-6">
+              <div className="grid grid-cols-3 gap-4">
+                {[
+                  { label: "Active Orders", val: "1,284", change: "+12%", up: true },
+                  { label: "Revenue (PKR)", val: "8.4M", change: "+8.3%", up: true },
+                  { label: "Avg Delivery", val: "2.1 days", change: "-0.3d", up: true },
+                ].map(({ label, val, change, up }) => (
+                  <div key={label} className="bg-jeoBg rounded-2xl p-4">
+                    <p className="text-xs text-gray-400 font-medium">{label}</p>
+                    <p className="text-2xl font-bold text-jeoText mt-1">{val}</p>
+                    <p className={`text-xs font-semibold mt-1 ${up ? "text-jeoGreen" : "text-red-500"}`}>{change} this week</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="bg-jeoBg rounded-2xl p-4">
+                <p className="text-sm font-semibold text-jeoText mb-4">Order Flow</p>
+                <div className="flex items-end gap-2 h-24">
+                  {[60, 80, 50, 95, 70, 88, 75].map((h, i) => (
+                    <div key={i} className="flex-1 flex flex-col items-center gap-1">
+                      <div
+                        className="w-full rounded-t-lg bg-gradient-to-t from-jeoGreen to-green-300"
+                        style={{ height: `${h}%` }}
+                      />
+                      <span className="text-xs text-gray-400">{["M", "T", "W", "T", "F", "S", "S"][i]}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <p className="text-sm font-semibold text-jeoText">Recent Deliveries</p>
+                {[
+                  { id: "#ORD-8821", from: "Lahore Farm", to: "Karachi Retail", status: "Delivered" },
+                  { id: "#ORD-8820", from: "Multan Warehouse", to: "Faisalabad Store", status: "In Transit" },
+                  { id: "#ORD-8819", from: "Rawalpindi Farm", to: "Islamabad Market", status: "Processing" },
+                ].map(({ id, from, to, status }) => (
+                  <div key={id} className="flex items-center justify-between bg-jeoBg rounded-xl px-4 py-2.5">
+                    <span className="text-xs font-mono text-gray-400">{id}</span>
+                    <span className="text-xs text-gray-600 hidden sm:block">{from} → {to}</span>
+                    <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
+                      status === "Delivered" ? "bg-green-100 text-jeoGreen" :
+                      status === "In Transit" ? "bg-blue-100 text-blue-600" :
+                      "bg-amber-100 text-amber-600"
+                    }`}>{status}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="text-center mt-10">
+          <Link
+            to="/register"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-jeoDark text-white font-bold rounded-xl hover:bg-jeoGreen transition-colors shadow-lg"
+          >
+            Request a Demo <FaArrowRight />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 /* ─── Testimonials ──────────────────────────────────────────── */
 const testimonials = [
@@ -571,6 +679,7 @@ export default function HomePage() {
       <Hero />
       <HowItWorks />
       <Benefits />
+      <Dashboard />
       <Testimonials />
       <FinalCTA />
       <Footer />
