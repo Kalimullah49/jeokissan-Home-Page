@@ -4,7 +4,7 @@ import Login from "./Login";
 import HomePage from "./pages/HomePage";
 import FAQPage from "./pages/FAQPage";
 import AboutPage from "./pages/AboutPage";
-import Navbar from "./components/Navbar";
+
 
 function App() {
   return (
@@ -13,24 +13,8 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/faq" element={<FAQPage />} />
         <Route path="/about" element={<AboutPage />} />
-        <Route
-          path="/register"
-          element={
-            <>
-              <Navbar />
-              <Registration />
-            </>
-          }
-        />
-        <Route
-          path="/login"
-          element={
-            <>
-              <Navbar />
-              <Login />
-            </>
-          }
-        />
+        <Route path="/register" element={<Registration />} />
+        <Route path="/login" element={<Login />} />
       </Routes>
     </Router>
   );
