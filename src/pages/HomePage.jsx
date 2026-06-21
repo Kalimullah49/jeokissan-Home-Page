@@ -31,7 +31,7 @@ function Hero() {
     <section className="relative min-h-screen flex items-center overflow-hidden">
       <div
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/jeokissan-bg.png')" }}
+        style={{ backgroundImage: "url('/hero-bg.png')" }}
       />
       <div className="absolute inset-0 bg-gradient-to-r from-jeoDark/90 via-jeoDark/70 to-transparent" />
 
