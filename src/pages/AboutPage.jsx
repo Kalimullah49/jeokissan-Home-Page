@@ -189,17 +189,17 @@ function Problems() {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {problems.map((p, i) => (
             <div
               key={i}
-              className={`group bg-jeoBg border border-gray-100 rounded-2xl p-5 hover:border-red-200 hover:bg-red-50/50 hover:shadow-sm transition-all duration-500 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+              className={`group bg-white border-2 border-gray-100 rounded-2xl p-6 shadow-sm hover:border-red-200 hover:shadow-lg hover:-translate-y-1 transition-all duration-500 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
               style={{ transitionDelay: `${i * 60}ms` }}
             >
-              <div className="w-9 h-9 bg-red-100 rounded-xl flex items-center justify-center mb-3 group-hover:bg-red-200 transition-colors">
-                <FaExclamationTriangle className="text-red-500 text-sm" />
+              <div className="w-12 h-12 bg-red-50 border border-red-100 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-red-100 transition-colors">
+                <FaExclamationTriangle className="text-red-500 text-lg" />
               </div>
-              <p className="text-sm font-medium text-jeoText leading-snug">{p}</p>
+              <p className="text-sm font-semibold text-jeoText leading-snug">{p}</p>
             </div>
           ))}
         </div>
