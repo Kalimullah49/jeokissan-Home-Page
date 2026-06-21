@@ -1,0 +1,45 @@
+Frequently Asked Questions (FAQs)
+General Information
+1. What is JeoKissan? JeoKissan is a modern agricultural system. It tackles problems in the supply chain, like inefficiencies and gaps. It uses advanced technology and smart management solutions to do this.
+2. What is the core mission of JeoKissan? Our mission is to boost profitability for everyone, especially farmers. We aim to cut out unnecessary steps and reduce reliance on middlemen. By doing this, we can deliver greater value to the end consumer.
+3. Who can join the JeoKissan platform? We created our ecosystem for many stakeholders.
+This list includes:
+Admins
+Farmers
+Retailers
+Riders
+Warehouse managers
+Bulk break distributors
+Consumers
+Agri store owners
+Microfinance banks
+4. Where is JeoKissan headquartered? Our corporate office occupies the 3rd Floor, Plaza no. 1 Acantilado Commercial, Bahria Town, Phase 7, Rawalpindi, Islamabad Capital Territory.
+Platform Features & Technology
+5. Is the JeoKissan app easy to use for people outside of cities? Yes, we offer a simple mobile interface. The design targets rural areas and supports regional languages.
+6. Is my data and account secure? Absolutely. We offer secure dashboard access based on user roles. This uses JSON Web Tokens (JWT) along with email and password authentication. Our endpoints are also secure.
+7. How much does it cost to use the platform? The system provides a free plan, controlled and managed by an admin.
+8. Are there premium features available? Yes. Choosing premium plans lets users create their own websites. They can also connect with the JeoKissan app and other web stakeholders.
+9. Can I track the produce as it moves through the supply chain? Yes, our system tracks the journey from farm to retailer and consumer. This ensures accountability and maintains quality control.
+10. Does JeoKissan provide market trends and data? We give stakeholders real-time insights on demand and supply. This includes trends, availability, and pricing forecasts. With this information, you can plan better without oversupplying or facing shortages.
+For Farmers
+11. How does JeoKissan help farmers make more money? We connect farmers directly with retailers online. This cuts out middlemen and helps farmers get better prices.
+12. How do farmers receive their payments? Farmers use our digital marketplace to sell their products. They get secure financial receipts. The administration manages the money flow to ensure fair transactions.
+13. Does JeoKissan offer financial assistance to farmers? Yes, JeoKissan will launch a microfinance system designed for farmers' financial needs.
+14. Where can farmers buy seeds, fertilizers, and tools? Farmers can use JK Mall. It offers agricultural tools and supplies at good prices. This helps boost productivity.
+For Retailers & Consumers
+15. How do retailers order inventory?
+Retailers sign up on our platform to:
+Browse available inventory
+Create demand orders
+Receive goods with clear financial receipts
+16. What guarantees a stable supply for retailers? We use live inventory from our digital marketplace and optimize routes. This way, we provide a steady supply for retailers. It also helps cut delays and spoilage.
+17. How can retailers buy directly from JeoKissan? Retailers can buy commodities on our platform. We also run JK Express Vans, which are mobile shops that deliver directly to consumers.
+For Logistics & Warehousing
+18. How does JeoKissan manage transportation? We offer a complete transportation management system. It lets you assign and track transport in real time. This helps cut down on logistical delays significantly.
+19. How do riders receive their daily tasks?
+Riders can use their secure dashboard to:
+View assigned orders
+Check quality
+Pick up goods from farms or warehouses
+Deliver them to retailers
+20. What is the role of the Warehouse Manager? Warehouse managers monitor inventory, meet current demands, handle supplies, and manage payments.

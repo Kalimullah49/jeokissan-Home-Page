@@ -17,6 +17,7 @@ export default function Navbar() {
     { label: "Benefits", href: "#benefits" },
     { label: "Commodities", href: "#commodities" },
     { label: "Dashboard", href: "#dashboard" },
+    { label: "FAQ", href: "/faq" },
   ];
 
   return (

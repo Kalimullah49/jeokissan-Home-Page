@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Registration from "./Registration";
 import Login from "./Login";
 import HomePage from "./pages/HomePage";
+import FAQPage from "./pages/FAQPage";
 import Navbar from "./components/Navbar";
 
 function App() {
@@ -9,6 +10,7 @@ function App() {
     <Router>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/faq" element={<FAQPage />} />
         <Route
           path="/register"
           element={
