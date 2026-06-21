@@ -271,7 +271,7 @@ export default function FAQPage() {
             </p>
           )}
 
-          <div className="mt-16 bg-gradient-to-br from-jeoDark to-jeoGreen rounded-3xl p-10 text-center text-white">
+          <div className="mt-16 rounded-3xl p-10 text-center text-white" style={{ background: "linear-gradient(135deg, #14532D 0%, #16A34A 100%)" }}>
             <div className="w-14 h-14 bg-white/15 rounded-2xl flex items-center justify-center mx-auto mb-5">
               <FaHeadset className="text-2xl" />
             </div>
