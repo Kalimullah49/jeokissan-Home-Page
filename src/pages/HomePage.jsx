@@ -27,13 +27,36 @@ function useInView(threshold = 0.15) {
 }
 
 /* ─── Hero ─────────────────────────────────────────────────── */
+const slides = [
+  { src: "/hero-bg.png",  label: "Growing Fresh" },
+  { src: "/slide1.png",   label: "Green Fields" },
+  { src: "/slide2.png",   label: "Modern Farming" },
+  { src: "/slide3.png",   label: "Fresh Produce" },
+  { src: "/slide4.png",   label: "Quality Crops" },
+];
+
 function Hero() {
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % slides.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/hero-bg.png')" }}
-      />
+      {slides.map((slide, i) => (
+        <div
+          key={slide.src}
+          className="absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+          style={{
+            backgroundImage: `url('${slide.src}')`,
+            opacity: i === current ? 1 : 0,
+          }}
+        />
+      ))}
       <div className="absolute inset-0 bg-gradient-to-r from-jeoDark/90 via-jeoDark/70 to-transparent" />
 
       <div className="relative max-w-7xl mx-auto px-6 pt-28 pb-20 grid md:grid-cols-2 gap-12 items-center w-full">
@@ -86,6 +109,18 @@ function Hero() {
             </div>
           ))}
         </div>
+      </div>
+
+      <div className="absolute bottom-20 left-1/2 -translate-x-1/2 flex items-center gap-2">
+        {slides.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setCurrent(i)}
+            className={`transition-all duration-300 rounded-full ${
+              i === current ? "w-6 h-2 bg-jeoGreen" : "w-2 h-2 bg-white/40 hover:bg-white/70"
+            }`}
+          />
+        ))}
       </div>
 
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-white/50 animate-bounce">
