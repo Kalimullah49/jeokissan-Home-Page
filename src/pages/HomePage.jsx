@@ -32,96 +32,204 @@ const slides = [
   { src: "/slide3.png",  label: "Fresh Produce" },
 ];
 
+function SupplyChainIllustration() {
+  const nodes = [
+    { icon: FaTractor,   label: "Farmer",      color: "#16A34A", bg: "rgba(22,163,74,0.18)" },
+    { icon: FaWarehouse, label: "Warehouse",   color: "#F97316", bg: "rgba(249,115,22,0.18)" },
+    { icon: FaMotorcycle,label: "Rider",       color: "#3B82F6", bg: "rgba(59,130,246,0.18)" },
+    { icon: FaStore,     label: "Retailer",    color: "#A855F7", bg: "rgba(168,85,247,0.18)" },
+  ];
+  return (
+    <div className="relative w-full h-full flex flex-col items-center justify-center gap-0 py-4">
+      {nodes.map((node, i) => {
+        const Icon = node.icon;
+        return (
+          <div key={node.label} className="flex flex-col items-center">
+            <div
+              className="relative flex items-center gap-4 rounded-2xl px-5 py-3.5 border border-white/15 backdrop-blur-sm"
+              style={{ background: "rgba(255,255,255,0.07)", minWidth: 180 }}
+            >
+              <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: node.bg }}>
+                <Icon style={{ color: node.color, fontSize: 22 }} />
+              </div>
+              <div>
+                <p className="text-white font-semibold text-sm">{node.label}</p>
+                <p className="text-white/50 text-xs">
+                  {i === 0 && "Lists crop inventory"}
+                  {i === 1 && "Stores & dispatches"}
+                  {i === 2 && "Delivers on time"}
+                  {i === 3 && "Sells to consumers"}
+                </p>
+              </div>
+              <div className="ml-auto w-2 h-2 rounded-full animate-pulse" style={{ background: node.color }} />
+            </div>
+            {i < nodes.length - 1 && (
+              <div className="flex flex-col items-center py-1">
+                <div className="w-px h-5 bg-gradient-to-b from-white/30 to-white/10" />
+                <svg className="w-3 h-3 text-white/40" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+                </svg>
+              </div>
+            )}
+          </div>
+        );
+      })}
+
+      {/* Floating feature cards */}
+      <div
+        className="absolute left-0 top-0 rounded-xl px-3 py-2.5 border border-white/15 backdrop-blur-md flex items-center gap-2.5 shadow-xl"
+        style={{ background: "rgba(255,255,255,0.12)", animation: "float 3s ease-in-out infinite" }}
+      >
+        <div className="w-7 h-7 rounded-lg bg-green-500/20 flex items-center justify-center flex-shrink-0">
+          <MdInventory className="text-green-400 text-base" />
+        </div>
+        <div>
+          <p className="text-white text-xs font-semibold leading-tight">Live Inventory</p>
+          <p className="text-[10px]" style={{ color: "rgba(255,255,255,0.5)" }}>Updated real-time</p>
+        </div>
+      </div>
+
+      <div
+        className="absolute right-0 top-1/2 -translate-y-1/2 rounded-xl px-3 py-2.5 border border-white/15 backdrop-blur-md flex items-center gap-2.5 shadow-xl"
+        style={{ background: "rgba(255,255,255,0.12)", animation: "float 3s ease-in-out infinite 1s" }}
+      >
+        <div className="w-7 h-7 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+          <MdLocalShipping className="text-blue-400 text-base" />
+        </div>
+        <div>
+          <p className="text-white text-xs font-semibold leading-tight">Real-Time Tracking</p>
+          <p className="text-[10px]" style={{ color: "rgba(255,255,255,0.5)" }}>GPS-enabled</p>
+        </div>
+      </div>
+
+      <div
+        className="absolute left-0 bottom-0 rounded-xl px-3 py-2.5 border border-white/15 backdrop-blur-md flex items-center gap-2.5 shadow-xl"
+        style={{ background: "rgba(255,255,255,0.12)", animation: "float 3s ease-in-out infinite 2s" }}
+      >
+        <div className="w-7 h-7 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+          <MdPayment className="text-purple-400 text-base" />
+        </div>
+        <div>
+          <p className="text-white text-xs font-semibold leading-tight">Secure Payments</p>
+          <p className="text-[10px]" style={{ color: "rgba(255,255,255,0.5)" }}>Fully encrypted</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Hero() {
   const [current, setCurrent] = useState(0);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % slides.length);
-    }, 4000);
-    return () => clearInterval(timer);
+    }, 5000);
+    const fadeTimer = setTimeout(() => setLoaded(true), 100);
+    return () => { clearInterval(timer); clearTimeout(fadeTimer); };
   }, []);
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
+      {/* Background slides */}
       {slides.map((slide, i) => (
         <div
           key={slide.src}
-          className="absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
-          style={{
-            backgroundImage: `url('${slide.src}')`,
-            opacity: i === current ? 1 : 0,
-          }}
+          className="absolute inset-0 bg-cover bg-center transition-opacity duration-1500"
+          style={{ backgroundImage: `url('${slide.src}')`, opacity: i === current ? 1 : 0 }}
         />
       ))}
-      <div className="absolute inset-0 bg-gradient-to-r from-jeoDark/90 via-jeoDark/70 to-transparent" />
+      {/* Deep overlay for readability */}
+      <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, rgba(20,83,45,0.96) 0%, rgba(20,83,45,0.85) 45%, rgba(15,60,35,0.80) 100%)" }} />
+      {/* Subtle grid texture */}
+      <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
 
-      <div className="relative max-w-7xl mx-auto px-6 pt-28 pb-20 grid md:grid-cols-2 gap-12 items-center w-full">
-        <div className="text-white space-y-6">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight">
-            Optimizing the Supply Chain Through{" "}
-            <span className="text-jeoGreen">Digitization</span>
-          </h1>
-          <p className="text-lg text-gray-200 max-w-xl leading-relaxed">
-            Connecting farmers, retailers, warehouses, transporters, and consumers
-            on one intelligent platform — from farm to table.
-          </p>
-          <div className="flex flex-wrap gap-4 pt-2">
-            <Link
-              to="/register"
-              className="px-7 py-3.5 bg-jeoGreen text-white font-bold rounded-xl hover:bg-green-600 transition-all shadow-lg hover:shadow-green-500/30 hover:-translate-y-0.5"
-            >
-              Join the Ecosystem
-            </Link>
-            <a
-              href="#commodities"
-              className="px-7 py-3.5 bg-white/10 border border-white/30 text-white font-bold rounded-xl backdrop-blur-sm hover:bg-white/20 transition-all"
-            >
-              Browse Live Commodities
-            </a>
-          </div>
-        </div>
+      <div
+        className="relative max-w-7xl mx-auto px-6 pt-28 pb-16 w-full"
+        style={{ opacity: loaded ? 1 : 0, transform: loaded ? "translateY(0)" : "translateY(16px)", transition: "opacity 0.7s ease, transform 0.7s ease" }}
+      >
+        <div className="grid lg:grid-cols-2 gap-14 items-center">
 
-        <div className="hidden md:grid grid-cols-2 gap-4">
-          {[
-            { value: 5000, suffix: "+", label: "Farmers", icon: FaTractor },
-            { value: 50, suffix: "+", label: "Warehouses", icon: FaWarehouse },
-            { value: 10000, suffix: "+", label: "Deliveries", icon: FaMotorcycle },
-            { value: 95, suffix: "%", label: "On-Time Delivery", icon: FaCheckCircle },
-          ].map(({ value, suffix, label, icon: Icon }) => (
-            <div
-              key={label}
-              className="bg-white/10 border border-white/20 backdrop-blur-sm rounded-2xl p-5 flex flex-col gap-2 animate-float hover:bg-white/15 transition-colors"
-            >
-              <div className="w-10 h-10 bg-jeoGreen/20 rounded-xl flex items-center justify-center">
-                <Icon className="text-jeoGreen text-xl" />
-              </div>
-              <p className="text-3xl font-extrabold text-white">
-                <AnimatedCounter end={value} suffix={suffix} />
-              </p>
-              <p className="text-gray-300 text-sm font-medium">{label}</p>
+          {/* ── LEFT: Content ── */}
+          <div className="text-white space-y-7 max-w-[600px]">
+
+            {/* Trust badge */}
+            <div className="inline-flex items-center gap-2 rounded-full border border-green-400/30 px-4 py-1.5" style={{ background: "rgba(22,163,74,0.15)" }}>
+              <FaLeaf className="text-green-400 text-xs" />
+              <span className="text-green-300 text-xs font-semibold tracking-wide">Pakistan's Digital Agriculture Ecosystem</span>
             </div>
-          ))}
+
+            {/* Headline */}
+            <h1 className="text-4xl md:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.12] tracking-tight">
+              Digitizing Agriculture,{" "}
+              <span className="block" style={{ color: "#4ADE80" }}>Connecting Every</span>
+              <span className="block">Stakeholder</span>
+            </h1>
+
+            {/* Description */}
+            <p className="text-base md:text-lg leading-relaxed max-w-[540px]" style={{ color: "rgba(255,255,255,0.72)" }}>
+              Connecting farmers, retailers, warehouses, transporters, and consumers through one intelligent platform that digitizes the agricultural supply chain from farm to market.
+            </p>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap gap-4 pt-1">
+              <Link
+                to="/register"
+                className="group inline-flex items-center gap-2 px-8 py-4 text-white font-bold rounded-xl text-base transition-all duration-200 hover:-translate-y-0.5"
+                style={{ background: "linear-gradient(135deg, #16A34A, #15803d)", boxShadow: "0 8px 32px rgba(22,163,74,0.35)" }}
+              >
+                Join the Ecosystem
+                <FaArrowRight className="text-sm group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <a
+                href="#commodities"
+                className="inline-flex items-center gap-2 px-8 py-4 font-bold rounded-xl text-base border border-white/25 backdrop-blur-sm transition-all duration-200 hover:bg-white/10 hover:-translate-y-0.5"
+                style={{ background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.9)" }}
+              >
+                Browse Commodities
+              </a>
+            </div>
+
+            {/* Trust metrics bar */}
+            <div className="pt-3 border-t border-white/10">
+              <div className="flex items-center gap-5 flex-wrap">
+                {[
+                  { value: "5,000+", label: "Farmers", icon: FaTractor },
+                  { value: "50+",    label: "Warehouses", icon: FaWarehouse },
+                  { value: "10,000+",label: "Deliveries", icon: FaMotorcycle },
+                  { value: "95%",    label: "Success Rate", icon: FaCheckCircle },
+                ].map(({ value, label, icon: Icon }, i, arr) => (
+                  <div key={label} className="flex items-center gap-2">
+                    <Icon className="text-green-400" style={{ fontSize: 13 }} />
+                    <span className="text-white font-bold text-sm">{value}</span>
+                    <span className="text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>{label}</span>
+                    {i < arr.length - 1 && <span className="ml-2 text-white/15 text-xs">|</span>}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* ── RIGHT: Supply chain illustration ── */}
+          <div className="hidden lg:flex items-center justify-center relative" style={{ minHeight: 420 }}>
+            <SupplyChainIllustration />
+          </div>
+
         </div>
       </div>
 
-      <div className="absolute bottom-20 left-1/2 -translate-x-1/2 flex items-center gap-2">
+      {/* Slide dots */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2">
         {slides.map((_, i) => (
           <button
             key={i}
             onClick={() => setCurrent(i)}
             className={`transition-all duration-300 rounded-full ${
-              i === current ? "w-6 h-2 bg-jeoGreen" : "w-2 h-2 bg-white/40 hover:bg-white/70"
+              i === current ? "w-6 h-2 bg-green-400" : "w-2 h-2 bg-white/30 hover:bg-white/60"
             }`}
           />
         ))}
-      </div>
-
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-white/50 animate-bounce">
-        <span className="text-xs">Scroll Down</span>
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-        </svg>
       </div>
     </section>
   );
