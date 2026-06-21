@@ -597,24 +597,24 @@ function FinalCTA() {
 /* ─── Footer ────────────────────────────────────────────────── */
 function Footer() {
   return (
-    <footer className="bg-jeoText text-gray-300 pt-16 pb-8">
+    <footer className="bg-white text-gray-900 pt-16 pb-8 border-t border-gray-200">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 pb-12 border-b border-gray-200">
           <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
               <div className="w-8 h-8 bg-jeoGreen rounded-lg flex items-center justify-center">
                 <FaLeaf className="text-white text-sm" />
               </div>
-              <span className="font-bold text-xl text-white">
+              <span className="font-bold text-xl text-gray-900">
                 Jeo<span className="text-jeoGreen">Kissan</span>
               </span>
             </div>
-            <p className="text-sm text-gray-400 leading-relaxed mb-5">
+            <p className="text-sm text-gray-700 leading-relaxed mb-5">
               Pakistan's leading AgriTech platform connecting the entire agricultural supply chain.
             </p>
             <div className="flex gap-3">
               {[FaTwitter, FaLinkedin, FaFacebook, FaInstagram].map((Icon, i) => (
-                <a key={i} href="#" className="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-jeoGreen transition-colors">
+                <a key={i} href="#" className="w-9 h-9 bg-gray-100 rounded-lg flex items-center justify-center hover:bg-jeoGreen hover:text-white transition-colors text-gray-700">
                   <Icon className="text-sm" />
                 </a>
               ))}
@@ -622,8 +622,8 @@ function Footer() {
           </div>
 
           <div>
-            <h4 className="font-bold text-white mb-4">Quick Links</h4>
-            <ul className="space-y-2 text-sm">
+            <h4 className="font-bold text-gray-900 mb-4">Quick Links</h4>
+            <ul className="space-y-2 text-sm text-gray-700">
               {["About Us", "How It Works", "Pricing", "Blog", "Careers"].map((l) => (
                 <li key={l}><a href="#" className="hover:text-jeoGreen transition-colors">{l}</a></li>
               ))}
@@ -631,8 +631,8 @@ function Footer() {
           </div>
 
           <div>
-            <h4 className="font-bold text-white mb-4">Platform</h4>
-            <ul className="space-y-2 text-sm">
+            <h4 className="font-bold text-gray-900 mb-4">Platform</h4>
+            <ul className="space-y-2 text-sm text-gray-700">
               {["Farmer Portal", "Retailer Dashboard", "Warehouse Management", "Rider App", "Admin Panel"].map((l) => (
                 <li key={l}><a href="#" className="hover:text-jeoGreen transition-colors">{l}</a></li>
               ))}
@@ -640,8 +640,8 @@ function Footer() {
           </div>
 
           <div>
-            <h4 className="font-bold text-white mb-4">Contact</h4>
-            <ul className="space-y-3 text-sm">
+            <h4 className="font-bold text-gray-900 mb-4">Contact</h4>
+            <ul className="space-y-3 text-sm text-gray-700">
               <li className="flex items-center gap-2">
                 <FaMapMarkerAlt className="text-jeoGreen flex-shrink-0" />
                 <span>Islamabad, Pakistan</span>
@@ -658,7 +658,7 @@ function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-black">
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-800">
           <p>© 2026 JeoKissan. All rights reserved.</p>
           <div className="flex gap-6">
             <a href="#" className="hover:text-jeoGreen transition-colors">Privacy Policy</a>
