@@ -373,69 +373,6 @@ function Benefits() {
   );
 }
 
-/* ─── Commodities ───────────────────────────────────────────── */
-const commodities = [
-  { name: "Rice (Basmati)", qty: "2,400 Tonnes", location: "Lahore", status: "Available", emoji: "🌾", color: "bg-amber-50 border-amber-200" },
-  { name: "Wheat", qty: "5,100 Tonnes", location: "Multan", status: "Available", emoji: "🌿", color: "bg-green-50 border-green-200" },
-  { name: "Maize", qty: "1,800 Tonnes", location: "Faisalabad", status: "Limited", emoji: "🌽", color: "bg-yellow-50 border-yellow-200" },
-  { name: "Sugarcane", qty: "3,200 Tonnes", location: "Rawalpindi", status: "Available", emoji: "🎋", color: "bg-lime-50 border-lime-200" },
-];
-
-function Commodities() {
-  const [ref, visible] = useInView();
-  return (
-    <section id="commodities" className="py-24 bg-white" ref={ref}>
-      <div className="max-w-7xl mx-auto px-6">
-        <div className={`text-center mb-16 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-          <span className="text-jeoGreen font-semibold text-sm uppercase tracking-widest">Live Listings</span>
-          <h2 className="mt-2 text-3xl md:text-4xl font-extrabold text-jeoText">
-            Available Commodities
-          </h2>
-          <p className="mt-4 text-gray-500">Browse live agricultural commodities across Pakistan</p>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {commodities.map(({ name, qty, location, status, emoji, color }, i) => (
-            <div
-              key={name}
-              className={`rounded-2xl border-2 p-6 ${color} hover:shadow-lg hover:-translate-y-1 transition-all duration-500 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
-              style={{ transitionDelay: `${i * 100}ms` }}
-            >
-              <div className="text-5xl mb-4">{emoji}</div>
-              <h3 className="font-bold text-jeoText text-lg mb-3">{name}</h3>
-              <div className="space-y-2 text-sm text-gray-600">
-                <div className="flex items-center gap-2">
-                  <FaBoxOpen className="text-gray-400" />
-                  <span>{qty}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <FaMapMarkerAlt className="text-gray-400" />
-                  <span>{location}</span>
-                </div>
-              </div>
-              <div className="mt-4">
-                <span className={`text-xs font-bold px-3 py-1 rounded-full ${
-                  status === "Available" ? "bg-green-100 text-jeoGreen" : "bg-orange-100 text-jeoOrange"
-                }`}>
-                  {status}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="text-center mt-10">
-          <Link
-            to="/register"
-            className="inline-flex items-center gap-2 px-7 py-3.5 border-2 border-jeoGreen text-jeoGreen font-bold rounded-xl hover:bg-jeoGreen hover:text-white transition-all"
-          >
-            View All Commodities <FaArrowRight />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ─── Impact Metrics ────────────────────────────────────────── */
 
@@ -634,7 +571,6 @@ export default function HomePage() {
       <Hero />
       <HowItWorks />
       <Benefits />
-      <Commodities />
       <Testimonials />
       <FinalCTA />
       <Footer />
