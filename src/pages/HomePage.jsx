@@ -28,11 +28,8 @@ function useInView(threshold = 0.15) {
 
 /* ─── Hero ─────────────────────────────────────────────────── */
 const slides = [
-  { src: "/hero-bg.png",  label: "Growing Fresh" },
-  { src: "/slide1.png",   label: "Green Fields" },
-  { src: "/slide2.png",   label: "Modern Farming" },
-  { src: "/slide3.png",   label: "Fresh Produce" },
-  { src: "/slide4.png",   label: "Quality Crops" },
+  { src: "/hero-bg.png", label: "Growing Fresh" },
+  { src: "/slide3.png",  label: "Fresh Produce" },
 ];
 
 function Hero() {
@@ -61,9 +58,6 @@ function Hero() {
 
       <div className="relative max-w-7xl mx-auto px-6 pt-28 pb-20 grid md:grid-cols-2 gap-12 items-center w-full">
         <div className="text-white space-y-6">
-          <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 backdrop-blur-sm rounded-full px-4 py-1.5 text-sm font-medium text-green-200">
-            <FaLeaf className="text-jeoGreen" /> Pakistan's #1 AgriTech Platform
-          </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight">
             Optimizing the Supply Chain Through{" "}
             <span className="text-jeoGreen">Digitization</span>
