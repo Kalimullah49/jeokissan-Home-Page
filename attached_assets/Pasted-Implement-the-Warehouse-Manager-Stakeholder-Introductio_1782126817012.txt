@@ -1,0 +1,268 @@
+Implement the Warehouse Manager Stakeholder Introduction Page using the exact same design system, layout structure, Hero Slider, animations, card components, typography, spacing, colors, shadows, and visual language already used on the Homepage, Admin page, Farmer page, Retailer page, and Rider page.
+
+IMPORTANT:
+
+* Do NOT create a new design style.
+* Reuse the same Hero Slider component already implemented on the Homepage.
+* Reuse the same animation patterns, card layouts, CTA sections, and Footer component.
+* Maintain complete visual consistency with all existing Stakeholder pages.
+* The Warehouse Manager page should feel like a natural extension of the JeoKissan ecosystem.
+
+---
+
+## NAVIGATION UPDATE
+
+Inside the existing Stakeholders dropdown add:
+
+1. Admin
+2. Farmer
+3. Retailer
+4. Rider
+5. Warehouse Manager
+
+Link this page to the Warehouse Manager dropdown item.
+
+---
+
+## HERO SECTION
+
+Reuse the exact same Hero Slider implementation used on the Homepage and all stakeholder pages.
+
+Requirements:
+
+* Same image slider/carousel
+* Same transition animations
+* Same navigation dots
+* Same overlay effects
+* Same premium styling
+* Same responsiveness
+
+Use warehouse-focused imagery such as:
+
+* Modern agricultural warehouses
+* Inventory storage facilities
+* Produce quality inspection
+* Warehouse operations and logistics
+* Workers managing agricultural inventory
+* Cold storage and supply chain facilities
+
+Headline:
+
+The Guardians of Quality, Storage, and Supply
+
+Description:
+
+Warehouses are a critical pillar of the JeoKissan ecosystem. They ensure safe storage, quality preservation, inventory control, and efficient distribution of agricultural products. By balancing harvest volumes with market demand, warehouses help prevent shortages, reduce spoilage, and create stability throughout the supply chain.
+
+---
+
+## WAREHOUSE RESPONSIBILITIES SECTION
+
+Title:
+
+Your Role in the Ecosystem
+
+Create premium animated cards similar to all previous stakeholder pages.
+
+Card 1:
+Facility Registration & Integration
+
+Description:
+Register your warehouse within the JeoKissan platform and become part of a nationwide agricultural supply chain capable of receiving and managing bulk produce from farms.
+
+---
+
+Card 2:
+Precision Inventory Management
+
+Description:
+Track incoming and outgoing inventory accurately using digital tools to ensure optimal stock levels and continuous product availability.
+
+---
+
+Card 3:
+Quality Checks & Compliance
+
+Description:
+Perform quality inspections before dispatching products to retailers and ensure all produce meets freshness, safety, and packaging standards.
+
+---
+
+Card 4:
+Dispatch & Delivery Scheduling
+
+Description:
+Coordinate with riders and logistics teams to ensure timely dispatches and efficient fulfillment of retailer orders.
+
+---
+
+Card 5:
+Comprehensive Digital Reporting
+
+Description:
+Maintain real-time records of inventory levels, storage conditions, shipments, and warehouse operations through the JeoKissan dashboard.
+
+---
+
+## JEOKISSAN ADVANTAGE SECTION
+
+Title:
+
+The JeoKissan Advantage for Warehouses
+
+Create a premium feature grid using modern icons, hover animations, and the same design language used throughout the website.
+
+Feature 1:
+Smart Inventory Management
+
+Description:
+Replace manual inventory tracking with a centralized digital system that provides complete stock visibility.
+
+---
+
+Feature 2:
+Predictable Supply & Demand
+
+Description:
+Gain insights into incoming harvest volumes and retailer demand to optimize storage utilization and planning.
+
+---
+
+Feature 3:
+Reduced Product Loss
+
+Description:
+Improve inventory turnover and reduce spoilage through better coordination, scheduling, and monitoring.
+
+---
+
+Feature 4:
+Real-Time Warehouse Visibility
+
+Description:
+Access live inventory data, order status, dispatch schedules, and operational insights from a single dashboard.
+
+---
+
+Feature 5:
+Operational Efficiency
+
+Description:
+Automate reporting, inventory updates, and dispatch management to save time and improve productivity.
+
+---
+
+Feature 6:
+Increased Profitability
+
+Description:
+Optimize warehouse capacity, reduce downtime, and generate greater revenue through better supply chain integration.
+
+---
+
+## VISUAL HIGHLIGHT SECTION
+
+Add a premium showcase section similar to modern SaaS products.
+
+Title:
+
+Built for Modern Agricultural Warehousing
+
+Display animated benefit cards:
+
+* Digital Inventory Control
+* Real-Time Stock Visibility
+* Quality Assurance
+* Faster Dispatch Operations
+* Reduced Spoilage
+* Better Capacity Planning
+
+Use premium icons, subtle floating effects, and consistent styling with other stakeholder pages.
+
+---
+
+## WAREHOUSE PROCESS FLOW SECTION
+
+Add a modern visual workflow section.
+
+Title:
+
+How Warehouses Power the Supply Chain
+
+Create a visual process flow:
+
+Receive Produce
+↓
+Quality Inspection
+↓
+Inventory Registration
+↓
+Storage Management
+↓
+Order Processing
+↓
+Dispatch to Retailers
+
+Use modern cards, connecting lines, icons, and subtle animations.
+
+---
+
+## WAREHOUSE DASHBOARD SHOWCASE
+
+Add a premium feature showcase section.
+
+Title:
+
+Everything Managed From One Dashboard
+
+Display mock dashboard cards highlighting:
+
+* Inventory Tracking
+* Storage Conditions
+* Dispatch Scheduling
+* Order Management
+* Quality Control Reports
+* Warehouse Analytics
+
+Use modern SaaS-style dashboard visuals.
+
+---
+
+## CALL TO ACTION SECTION
+
+Headline:
+
+Store Smarter. Manage Better. Deliver Faster.
+
+Description:
+
+Join JeoKissan's digital agricultural ecosystem and transform your warehouse into a modern supply chain hub powered by technology and real-time insights.
+
+Buttons:
+
+* Join the Ecosystem
+* Contact Support
+
+---
+
+## FOOTER
+
+Reuse the exact same Footer component already used throughout the website.
+
+Do not create a new footer.
+
+---
+
+## FINAL REQUIREMENT
+
+The Warehouse Manager page should immediately communicate:
+
+* Inventory Excellence
+* Quality Assurance
+* Supply Chain Reliability
+* Operational Efficiency
+* Technology-Driven Warehousing
+
+The page must visually match the Homepage, Admin page, Farmer page, Retailer page, and Rider page while focusing specifically on warehouse operations and benefits.
+
+Use the same premium SaaS appearance, Hero slider, animations, card components, process flow visuals, CTA sections, and responsive layout patterns already implemented across the website.
