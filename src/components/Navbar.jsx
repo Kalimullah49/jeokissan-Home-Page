@@ -23,6 +23,7 @@ export default function Navbar() {
     { label: "Benefits", href: "#benefits" },
     { label: "About Us", href: "/about" },
     { label: "FAQ", href: "/faq" },
+    { label: "Contact Us", href: "/contact" },
   ];
 
   const stakeholders = [

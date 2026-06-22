@@ -9,6 +9,7 @@ import FarmerPage from "./pages/FarmerPage";
 import RetailerPage from "./pages/RetailerPage";
 import RiderPage from "./pages/RiderPage";
 import WarehousePage from "./pages/WarehousePage";
+import ContactPage from "./pages/ContactPage";
 
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
         <Route path="/stakeholders/retailer" element={<RetailerPage />} />
         <Route path="/stakeholders/rider" element={<RiderPage />} />
         <Route path="/stakeholders/warehouse" element={<WarehousePage />} />
+        <Route path="/contact" element={<ContactPage />} />
         <Route path="/register" element={<Registration />} />
         <Route path="/login" element={<Login />} />
       </Routes>
