@@ -104,7 +104,8 @@ export default function Navbar() {
           </Link>
           <Link
             to="/register"
-            className="px-5 py-2 bg-jeoGreen text-white font-semibold rounded-lg hover:bg-green-700 transition-colors shadow-sm"
+            className="px-5 py-2 text-white font-semibold rounded-lg transition-colors shadow-sm hover:opacity-90"
+            style={{ background: "#16A34A" }}
           >
             Join Now
           </Link>
