@@ -19,10 +19,8 @@ export default function Navbar() {
   }, []);
 
   const links = [
-    { label: "How It Works", href: "#how-it-works" },
-    { label: "Benefits", href: "#benefits" },
-    { label: "About Us", href: "/about" },
     { label: "FAQ", href: "/faq" },
+    { label: "About Us", href: "/about" },
     { label: "Contact Us", href: "/contact" },
   ];
 
@@ -48,26 +46,6 @@ export default function Navbar() {
 
         {/* Desktop nav */}
         <div className="hidden md:flex items-center gap-8">
-          {links.map((l) => (
-            l.href.startsWith("/") ? (
-              <Link
-                key={l.label}
-                to={l.href}
-                className="text-jeoText hover:text-jeoGreen font-medium transition-colors"
-              >
-                {l.label}
-              </Link>
-            ) : (
-              <a
-                key={l.label}
-                href={l.href}
-                className="text-jeoText hover:text-jeoGreen font-medium transition-colors"
-              >
-                {l.label}
-              </a>
-            )
-          ))}
-
           {/* Stakeholders dropdown */}
           <div className="relative" ref={dropdownRef}>
             <button
@@ -104,6 +82,16 @@ export default function Navbar() {
               </div>
             )}
           </div>
+
+          {links.map((l) => (
+            <Link
+              key={l.label}
+              to={l.href}
+              className="text-jeoText hover:text-jeoGreen font-medium transition-colors"
+            >
+              {l.label}
+            </Link>
+          ))}
         </div>
 
         <div className="hidden md:flex items-center gap-3">
@@ -132,29 +120,7 @@ export default function Navbar() {
       {/* Mobile menu */}
       {open && (
         <div className="md:hidden bg-white border-t px-6 py-4 flex flex-col gap-4 shadow-lg">
-          {links.map((l) => (
-            l.href.startsWith("/") ? (
-              <Link
-                key={l.label}
-                to={l.href}
-                className="text-jeoText hover:text-jeoGreen font-medium"
-                onClick={() => setOpen(false)}
-              >
-                {l.label}
-              </Link>
-            ) : (
-              <a
-                key={l.label}
-                href={l.href}
-                className="text-jeoText hover:text-jeoGreen font-medium"
-                onClick={() => setOpen(false)}
-              >
-                {l.label}
-              </a>
-            )
-          ))}
-
-          {/* Mobile Stakeholders */}
+          {/* Mobile Stakeholders — first */}
           <div>
             <button
               onClick={() => setMobileStakeholderOpen((v) => !v)}
@@ -179,6 +145,17 @@ export default function Navbar() {
               </div>
             )}
           </div>
+
+          {links.map((l) => (
+            <Link
+              key={l.label}
+              to={l.href}
+              className="text-jeoText hover:text-jeoGreen font-medium"
+              onClick={() => setOpen(false)}
+            >
+              {l.label}
+            </Link>
+          ))}
 
           <div className="flex flex-col gap-2 pt-2 border-t">
             <Link to="/login" className="text-center py-2 text-jeoGreen font-semibold" onClick={() => setOpen(false)}>
