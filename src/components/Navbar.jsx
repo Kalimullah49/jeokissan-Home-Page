@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { FaBars, FaTimes, FaLeaf, FaChevronDown, FaShieldAlt } from "react-icons/fa";
+import { FaBars, FaTimes, FaLeaf, FaChevronDown, FaShieldAlt, FaTractor } from "react-icons/fa";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -26,7 +26,8 @@ export default function Navbar() {
   ];
 
   const stakeholders = [
-    { label: "Admin", href: "/stakeholders/admin", icon: FaShieldAlt, desc: "Platform management" },
+    { label: "Admin",  href: "/stakeholders/admin",  icon: FaShieldAlt, desc: "Platform management" },
+    { label: "Farmer", href: "/stakeholders/farmer", icon: FaTractor,   desc: "Crop & harvest portal" },
   ];
 
   return (

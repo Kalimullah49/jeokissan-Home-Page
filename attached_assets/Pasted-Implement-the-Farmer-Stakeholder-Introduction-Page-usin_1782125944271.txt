@@ -1,0 +1,192 @@
+Implement the Farmer Stakeholder Introduction Page using the exact same design system, layout patterns, animations, and visual language already used on the Homepage and Admin page.
+
+IMPORTANT:
+
+* Do NOT create a new design style.
+* Reuse the same Hero Slider implementation used on the Homepage and Admin page.
+* Reuse the same card designs, hover effects, scroll animations, typography, spacing, colors, shadows, and UI components.
+* The Farmer page must feel like another page within the same JeoKissan ecosystem.
+
+---
+
+## NAVIGATION UPDATE
+
+Inside the existing Stakeholders dropdown add:
+
+1. Admin
+2. Farmer
+
+Link the Farmer page to the Farmer dropdown item.
+
+---
+
+## HERO SECTION
+
+Reuse the exact same Hero Slider component already used on the Homepage and Admin page.
+
+Requirements:
+
+* Same image slider/carousel
+* Same transition animations
+* Same overlay effects
+* Same navigation dots
+* Same fade transitions
+* Same premium appearance
+
+Use agriculture-focused imagery showing:
+
+* Farmers in fields
+* Crop harvesting
+* Modern farming technology
+* Farmer using smartphone/tablet
+
+Headline:
+
+Empowering the Roots of Our Ecosystem
+
+Description:
+
+Farmers are the heart of JeoKissan. We built this ecosystem to protect your hard work, eliminate market exploitation, improve profitability, and connect you directly with buyers through a transparent digital supply chain.
+
+---
+
+## FARMER RESPONSIBILITIES SECTION
+
+Title:
+
+Your Role in the Ecosystem
+
+Create premium animated cards similar to the Admin page.
+
+Card 1:
+Advance Crop Registration
+
+Description:
+Planning is the key to profitability. Register crops early to improve harvest scheduling, demand forecasting, and market visibility.
+
+---
+
+Card 2:
+Seamless Collection Coordination
+
+Description:
+Receive digital collection notifications directly on your phone so produce can be collected at peak quality without unnecessary delays.
+
+---
+
+Card 3:
+Transparent Produce Transfer
+
+Description:
+Transfer produce through verified quality checks, ensuring fair evaluation and transparent pricing for every harvest.
+
+---
+
+Card 4:
+Continuous Harvest Updates
+
+Description:
+Keep harvest information updated so JeoKissan can forecast future demand and secure potential buyers before harvesting begins.
+
+---
+
+## JEOKISSAN ADVANTAGE SECTION
+
+Title:
+
+The JeoKissan Advantage for Farmers
+
+Create a premium feature grid with modern icons and animations.
+
+Feature 1:
+Efficient Collection & Logistics
+
+Description:
+We collect produce directly from your farm, reducing transportation costs, manual effort, and dependence on traditional middlemen.
+
+---
+
+Feature 2:
+Fair & Protected Returns
+
+Description:
+Transparent pricing mechanisms protect farmers from market volatility and ensure fair compensation for their produce.
+
+---
+
+Feature 3:
+Secure & Flexible Payments
+
+Description:
+Receive payments through your preferred method including cash, direct bank transfers, or mobile wallet solutions.
+
+---
+
+Feature 4:
+Agronomy Support & Micro-Credits
+
+Description:
+Access expert agricultural guidance, crop planning assistance, micro-credit programs, and farming supplies through JK Mall.
+
+---
+
+## VISUAL HIGHLIGHT SECTION
+
+Add a premium showcase section similar to modern SaaS products.
+
+Title:
+
+Built for Farmers, Designed for Growth
+
+Display key benefits using attractive cards:
+
+* Direct Market Access
+* Transparent Pricing
+* Faster Payments
+* Demand Forecasting
+* Farm Pickup Services
+* Financial Support
+
+Include subtle floating animations and premium illustrations.
+
+---
+
+## CALL TO ACTION SECTION
+
+Create a strong CTA section.
+
+Headline:
+
+Grow More. Earn More. Stress Less.
+
+Description:
+
+Join JeoKissan and become part of a smarter agricultural ecosystem that helps farmers increase profitability and reduce uncertainty.
+
+Buttons:
+
+* Join the Ecosystem
+* Contact Support
+
+---
+
+## FOOTER
+
+Reuse the exact same Footer component already used on the Homepage and Admin page.
+
+Do not create a new footer.
+
+---
+
+## FINAL REQUIREMENT
+
+The Farmer page should immediately make farmers feel:
+
+* Supported
+* Protected
+* Empowered
+* Financially secure
+
+The page should visually match the Homepage and Admin page while focusing specifically on farmer benefits and opportunities.
+
+Use the same premium SaaS appearance, animations, Hero slider, cards, and responsive design patterns already implemented across the website.
