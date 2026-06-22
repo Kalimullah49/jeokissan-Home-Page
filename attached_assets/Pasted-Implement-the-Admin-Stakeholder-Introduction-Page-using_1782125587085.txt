@@ -1,0 +1,128 @@
+Implement the Admin Stakeholder Introduction Page using the existing JeoKissan design system.
+
+IMPORTANT:
+
+* Do NOT create a new design system.
+* Reuse the exact same styling, spacing, typography, animations, cards, shadows, colors, and UI patterns used on the Homepage.
+* The page must feel like a natural extension of the existing website.
+
+---
+
+## NAVIGATION UPDATE
+
+In the Navbar, create a new menu item called:
+
+Stakeholders
+
+Under this menu create a dropdown.
+
+The first dropdown item should be:
+
+Admin
+
+Link this Admin page to the first Stakeholder dropdown item.
+
+---
+
+## HERO SECTION
+
+At the top of the Admin page add TWO images exactly like the Homepage Hero implementation.
+
+Requirements:
+
+* Use the same image slider/carousel logic already implemented on the Homepage.
+* Reuse the same transition animations.
+* Reuse the same overlay effects.
+* Reuse the same fade animation.
+* Reuse the same navigation dots.
+* Reuse the same premium appearance.
+
+The hero section should visually match the Homepage Hero.
+
+Headline:
+
+The Architects of a Seamless Supply Chain
+
+Description:
+
+The Central Command of JeoKissan acts as the brain of the entire platform. Our Admin team leverages advanced technology, secure dashboards, and real-time visibility to ensure every transaction, delivery, and stakeholder interaction runs smoothly. Admins maintain trust, transparency, and efficiency throughout the agricultural ecosystem.
+
+---
+
+## ADMIN RESPONSIBILITIES SECTION
+
+Title:
+
+Your Role in the Ecosystem
+
+Create premium animated cards for the following responsibilities.
+
+Card 1:
+Ecosystem Regulation & Control
+
+Description:
+The admin continuously manages the agricultural supply chain, monitors system health, and ensures stakeholders follow operational guidelines and standards.
+
+---
+
+Card 2:
+Resource & Order Allocation
+
+Description:
+Admins assign farms according to commodity requirements and allocate riders to delivery routes to ensure efficient fulfillment operations.
+
+---
+
+Card 3:
+Financial Flow Management
+
+Description:
+Admins monitor financial transactions throughout the ecosystem to ensure timely and fair payments for farmers, riders, warehouses, and other stakeholders.
+
+---
+
+Card 4:
+Real-Time Tracking & Fulfillment
+
+Description:
+The admin dashboard provides complete visibility into order fulfillment, from crop registration to final delivery.
+
+---
+
+Card 5:
+Stakeholder Support & Problem Solving
+
+Description:
+Admins serve as the central support hub, resolving logistics issues, inventory challenges, and stakeholder concerns to keep operations running smoothly.
+
+---
+
+## DESIGN REQUIREMENTS
+
+* Use modern SaaS cards.
+* Use subtle hover animations.
+* Use scroll reveal animations.
+* Use premium icons.
+* Maintain consistent spacing.
+* Follow Homepage design patterns.
+* Fully responsive.
+
+---
+
+## FOOTER
+
+Add the exact same Footer component used on the Homepage.
+
+Requirements:
+
+* Reuse the existing footer component.
+* Do not create a new footer.
+* Maintain identical styling and structure.
+
+---
+
+## FINAL REQUIREMENT
+
+The Admin page should look like it belongs to the same website as the Homepage.
+
+The Hero slider, animations, image transitions, card styling, typography, CTA styling, and Footer should all be visually consistent with the Homepage implementation.
