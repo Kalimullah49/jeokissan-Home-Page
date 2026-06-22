@@ -1,9 +1,9 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import {
-  FaLeaf, FaChevronDown, FaSearch, FaHeadset, FaCalendarAlt,
-  FaBars, FaTimes,
+  FaChevronDown, FaSearch, FaHeadset, FaCalendarAlt,
 } from "react-icons/fa";
+import Navbar from "../components/Navbar";
 
 const faqs = [
   {
@@ -129,70 +129,6 @@ function AccordionItem({ item, isOpen, onToggle }) {
   );
 }
 
-function FAQNavbar() {
-  const [open, setOpen] = useState(false);
-  const links = [
-    { label: "Home", href: "/" },
-    { label: "About Us", href: "#" },
-    { label: "How It Works", href: "/#how-it-works" },
-    { label: "Commodities", href: "/#commodities" },
-    { label: "Services", href: "#" },
-    { label: "Contact Us", href: "#" },
-  ];
-
-  return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-jeoGreen rounded-lg flex items-center justify-center">
-            <FaLeaf className="text-white text-sm" />
-          </div>
-          <span className="font-bold text-xl text-jeoDark">
-            Jeo<span className="text-jeoGreen">Kissan</span>
-          </span>
-        </Link>
-
-        <div className="hidden md:flex items-center gap-7">
-          {links.map((l) => (
-            <Link
-              key={l.label}
-              to={l.href}
-              className="text-jeoText hover:text-jeoGreen font-medium text-sm transition-colors"
-            >
-              {l.label}
-            </Link>
-          ))}
-        </div>
-
-        <div className="hidden md:block">
-          <Link
-            to="/register"
-            className="px-5 py-2.5 bg-jeoGreen text-white font-semibold rounded-lg hover:bg-green-700 transition-colors shadow-sm text-sm"
-          >
-            Join the Ecosystem
-          </Link>
-        </div>
-
-        <button className="md:hidden text-jeoText" onClick={() => setOpen(!open)}>
-          {open ? <FaTimes size={22} /> : <FaBars size={22} />}
-        </button>
-      </div>
-
-      {open && (
-        <div className="md:hidden bg-white border-t px-6 py-4 flex flex-col gap-4 shadow-lg">
-          {links.map((l) => (
-            <Link key={l.label} to={l.href} className="text-jeoText hover:text-jeoGreen font-medium" onClick={() => setOpen(false)}>
-              {l.label}
-            </Link>
-          ))}
-          <Link to="/register" className="text-center py-2.5 bg-jeoGreen text-white font-semibold rounded-lg text-sm" onClick={() => setOpen(false)}>
-            Join the Ecosystem
-          </Link>
-        </div>
-      )}
-    </nav>
-  );
-}
 
 export default function FAQPage() {
   const [search, setSearch] = useState("");
@@ -210,7 +146,7 @@ export default function FAQPage() {
 
   return (
     <div className="min-h-screen bg-jeoBg font-sans">
-      <FAQNavbar />
+      <Navbar />
 
       <div className="pt-24 pb-20">
         <div className="max-w-3xl mx-auto px-6">
