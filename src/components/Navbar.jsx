@@ -19,6 +19,7 @@ export default function Navbar() {
   }, []);
 
   const links = [
+    { label: "Home", href: "/" },
     { label: "FAQ", href: "/faq" },
     { label: "About Us", href: "/about" },
     { label: "Contact Us", href: "/contact" },
