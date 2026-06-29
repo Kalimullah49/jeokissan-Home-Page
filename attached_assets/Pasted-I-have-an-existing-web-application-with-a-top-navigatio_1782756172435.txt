@@ -1,0 +1,32 @@
+I have an existing web application with a top navigation bar (including tabs like Home, Admin, Farmer, Retailer, Rider, Warehouse). I need to add a new specific page to this existing project and update the navigation menu.
+
+### TASK 1: UPDATE NAVIGATION BAR
+Locate the existing navigation bar component. Find the "Admin" nav item. Convert it into a dropdown menu (or add a dropdown if it already supports it). Add a new link inside this dropdown named "Daily Mandi Rate List" which will route the user to the new page we are about to build.
+
+### TASK 2: BUILD "DAILY MANDI RATE LIST" PAGE
+Create a new page/route component for "Daily Mandi Rate List". This page will manage market rates using the uploaded file "Rate List.csv".
+
+Data Schema & Initialization:
+Initialize a database table or persistent state from "Rate List.csv" with these columns:
+1. ID (Auto-increment)
+2. Commodity Name
+3. System Name (Text, default empty)
+4. Price Per Kg (Numeric, default empty)
+5. Price 1 (Darja Awal)
+6. Price 2 (Darja Doem)
+7. Average Price
+8. City
+
+UI & Functionalities Required on this Page:
+1. City Filter Buttons: At the top of the page, display exactly 6 buttons for the cities present in the dataset (e.g., Islamabad, Lahore, Karachi, etc.). 
+2. Default Hidden State: When the page loads, NO data table should be shown. The table area must remain completely hidden until a user clicks one of the 6 city buttons.
+3. Filtered Display: Clicking a city button should render the table showing data ONLY for that specific city.
+4. Row Selection: The table must allow the admin to click and select exactly ONE row at a time. Highlight the selected row with a distinct background color.
+5. Admin Action Panel: Above the table, add an action panel with:
+   - A numeric text input labeled "Custom Price".
+   - A button labeled "Insert Manually".
+   - A button labeled "Update Price (Auto)".
+6. Update Price (Auto) Logic: When a row is selected and this button is clicked, automatically copy the value from that row's "Price 1 (Darja Awal)" column and save/display it into the "Price Per Kg" column for that specific row. Update the UI immediately.
+7. Insert Manually Logic: When a row is selected, the admin types a value in the "Custom Price" input, and clicks "Insert Manually", save this typed value into the "Price Per Kg" column for that specific row. Update the UI immediately.
+
+Ensure the styling matches a clean, modern dashboard look (using Tailwind CSS or your framework's existing styling approach) and that the updated "Price Per Kg" values are persisted correctly in the backend/database.
