@@ -822,7 +822,7 @@ function FAQ() {
           <h3 className="text-2xl font-extrabold mb-2">Still have questions?</h3>
           <p className="text-green-200 mb-8 max-w-sm mx-auto text-sm">Our support team is here to help you find the answers you need.</p>
           <div className="flex flex-wrap gap-3 justify-center">
-            <a href="mailto:hello@jeokissan.pk" className="flex items-center gap-2 px-6 py-3 bg-white text-jeoDark font-bold rounded-xl hover:bg-green-50 transition-all text-sm shadow-lg">
+            <a href="mailto:hello@jeokissan.pk" className="flex items-center gap-2 px-6 py-3 bg-white text-jeoGreen font-bold rounded-xl hover:bg-green-50 transition-all text-sm shadow-lg">
               <FaHeadset /> Contact Support
             </a>
             <Link to="/register" className="flex items-center gap-2 px-6 py-3 bg-white/15 border border-white/30 text-white font-bold rounded-xl hover:bg-white/25 transition-all text-sm">
