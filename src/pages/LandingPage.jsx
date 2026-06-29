@@ -596,26 +596,130 @@ const stakeholderTabs = [
   { id: "warehouse", label: "Warehouse", icon: FaWarehouse,  color: "#F97316" },
 ];
 
+const stakeholderCards = [
+  {
+    id: "admin",
+    label: "Admin",
+    icon: FaUserShield,
+    color: "#EF4444",
+    bg: "rgba(239,68,68,0.08)",
+    border: "rgba(239,68,68,0.2)",
+    badge: "bg-red-50 text-red-500 border-red-100",
+    desc: "Central command managing the entire ecosystem — overseeing operations, finances, and all stakeholder activity.",
+    points: ["Platform regulation", "Resource allocation", "Financial oversight", "Stakeholder support"],
+  },
+  {
+    id: "farmer",
+    label: "Farmer",
+    icon: FaTractor,
+    color: "#16A34A",
+    bg: "rgba(22,163,74,0.08)",
+    border: "rgba(22,163,74,0.2)",
+    badge: "bg-green-50 text-green-600 border-green-100",
+    desc: "The heart of JeoKissan — registering crops, transferring produce, and receiving fair transparent payments.",
+    points: ["Crop registration", "Digital payments", "Demand forecasting", "Collection alerts"],
+  },
+  {
+    id: "retailer",
+    label: "Retailer",
+    icon: FaStore,
+    color: "#A855F7",
+    bg: "rgba(168,85,247,0.08)",
+    border: "rgba(168,85,247,0.2)",
+    badge: "bg-purple-50 text-purple-600 border-purple-100",
+    desc: "Bridging fresh produce to consumers — browsing live inventory, placing orders, and verifying deliveries.",
+    points: ["Live inventory access", "Direct farm sourcing", "Demand orders", "Delivery verification"],
+  },
+  {
+    id: "rider",
+    label: "Rider",
+    icon: FaMotorcycle,
+    color: "#3B82F6",
+    bg: "rgba(59,130,246,0.08)",
+    border: "rgba(59,130,246,0.2)",
+    badge: "bg-blue-50 text-blue-600 border-blue-100",
+    desc: "The logistics engine — collecting from farms, delivering to retailers, and maintaining the supply chain's flow.",
+    points: ["Real-time assignments", "Route optimisation", "Digital receipts", "Field support"],
+  },
+  {
+    id: "warehouse",
+    label: "Warehouse",
+    icon: FaWarehouse,
+    color: "#F97316",
+    bg: "rgba(249,115,22,0.08)",
+    border: "rgba(249,115,22,0.2)",
+    badge: "bg-orange-50 text-orange-500 border-orange-100",
+    desc: "Safe storage and smart dispatch — managing bulk inventory, quality checks, and efficient product distribution.",
+    points: ["Inventory management", "Quality assurance", "Dispatch scheduling", "Digital reporting"],
+  },
+];
+
 function Stakeholders() {
   const [ref, visible] = useInView();
   return (
     <section id="stakeholders">
-      <div ref={ref} className="py-16 bg-jeoDark">
+      {/* ── Section header ── */}
+      <div className="py-24 bg-white" ref={ref}>
         <div className="max-w-7xl mx-auto px-6">
-          <div className={`text-center mb-12 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-            <span className="text-green-400 font-semibold text-sm uppercase tracking-widest">Our Stakeholders</span>
-            <h2 className="mt-2 text-3xl md:text-4xl font-extrabold text-white">Everyone Has a Role in the Ecosystem</h2>
-            <p className="mt-4 text-green-200/70 max-w-2xl mx-auto">Five stakeholder groups, one connected platform — each playing a vital role in Pakistan's digital agricultural supply chain.</p>
+          <div className={`text-center mb-16 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+            <span className="text-jeoGreen font-semibold text-sm uppercase tracking-widest">Our Stakeholders</span>
+            <h2 className="mt-2 text-3xl md:text-4xl font-extrabold text-jeoText">
+              Everyone Has a Role in the Ecosystem
+            </h2>
+            <p className="mt-4 text-gray-500 max-w-2xl mx-auto leading-relaxed">
+              Five stakeholder groups, one connected platform — each playing a vital role in
+              Pakistan's digital agricultural supply chain.
+            </p>
           </div>
-          <div className={`flex flex-wrap justify-center gap-4 transition-all duration-700 delay-200 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-            {stakeholderTabs.map(({ id, label, icon: Icon, color }) => (
-              <button key={id} onClick={() => document.getElementById(`stakeholder-${id}`)?.scrollIntoView({ behavior: "smooth" })} className="flex items-center gap-2 px-5 py-3 rounded-xl border border-white/15 text-white font-semibold text-sm hover:border-white/40 transition-all hover:-translate-y-0.5" style={{ background: "rgba(255,255,255,0.08)" }}>
-                <Icon style={{ color }} /> {label}
-              </button>
+
+          {/* ── Cards grid ── */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+            {stakeholderCards.map(({ id, label, icon: Icon, color, bg, border, badge, desc, points }, i) => (
+              <div
+                key={id}
+                className={`group relative rounded-2xl bg-white border p-7 flex flex-col gap-5 cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+                style={{ borderColor: border, transitionDelay: `${i * 90}ms`, boxShadow: "0 1px 6px rgba(0,0,0,0.06)" }}
+                onClick={() => document.getElementById(`stakeholder-${id}`)?.scrollIntoView({ behavior: "smooth" })}
+              >
+                {/* Top accent bar */}
+                <div className="absolute inset-x-0 top-0 h-1 rounded-t-2xl transition-all duration-300 group-hover:h-1.5" style={{ background: color }} />
+
+                {/* Icon + badge */}
+                <div className="flex items-start justify-between">
+                  <div className="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0" style={{ background: bg }}>
+                    <Icon style={{ color, fontSize: 26 }} />
+                  </div>
+                  <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border ${badge}`}>
+                    {label}
+                  </span>
+                </div>
+
+                {/* Title & desc */}
+                <div>
+                  <h3 className="font-extrabold text-jeoText text-lg mb-2 leading-snug">{label}</h3>
+                  <p className="text-gray-500 text-sm leading-relaxed">{desc}</p>
+                </div>
+
+                {/* Key points */}
+                <ul className="space-y-1.5 mt-auto">
+                  {points.map((p) => (
+                    <li key={p} className="flex items-center gap-2 text-xs text-gray-500">
+                      <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: color }} />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+
+                {/* CTA */}
+                <div className="flex items-center gap-1.5 text-sm font-bold transition-all group-hover:gap-2.5" style={{ color }}>
+                  Explore {label} <FaArrowRight className="text-xs" />
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </div>
+
       <div id="stakeholder-admin"><AdminSection /></div>
       <div id="stakeholder-farmer"><FarmerSection /></div>
       <div id="stakeholder-retailer"><RetailerSection /></div>
